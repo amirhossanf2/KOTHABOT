@@ -9,6 +9,9 @@
   .cur{display:flex;justify-content:center;margin:8px auto 14px;width:max-content;max-width:100%;background:#fff;border-radius:99px;padding:4px;box-shadow:0 4px 12px rgba(15,118,110,.18)}
   .cur button{border:0;background:transparent;color:#0f766e;font-weight:700;font-size:15px;padding:10px 20px;border-radius:99px;cursor:pointer;font-family:inherit}
   .cur button.on{background:linear-gradient(90deg,#0f766e,#14b8a6);color:#fff;box-shadow:0 3px 10px rgba(15,118,110,.4)}
+  .numrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .cp{border:2px solid #be185d;background:#fff;color:#be185d;font-weight:700;font-size:14px;padding:7px 14px;border-radius:10px;cursor:pointer;font-family:inherit}
+  .cp.done{background:#16a34a;border-color:#16a34a;color:#fff}
 </style>
 </head>
 <body data-title="d_title">
@@ -48,7 +51,7 @@
     <select id="method"></select>
     <div class="pay">
       <div id="payHow"></div>
-      <div class="num" id="payNum"></div>
+      <div class="numrow"><div class="num" id="payNum"></div><button type="button" class="cp" id="copyBtn"></button></div>
       <div id="payName" style="margin-top:4px"></div>
       <div id="amt" style="margin-top:6px"></div>
       <div id="qrWrap">
@@ -92,6 +95,8 @@ const X = {
   picked: ["বাছা হয়েছে ✓", "Selected ✓", "Dipilih ✓"],
   region_BDT: ["\uD83C\uDDE7\uD83C\uDDE9 বাংলাদেশ পেমেন্ট (৳)", "\uD83C\uDDE7\uD83C\uDDE9 Bangladesh payment (৳)", "\uD83C\uDDE7\uD83C\uDDE9 Pembayaran Bangladesh (৳)"],
   region_MYR: ["\uD83C\uDDF2\uD83C\uDDFE মালয়েশিয়া পেমেন্ট (RM)", "\uD83C\uDDF2\uD83C\uDDFE Malaysia payment (RM)", "\uD83C\uDDF2\uD83C\uDDFE Pembayaran Malaysia (RM)"],
+  copy: ["\uD83D\uDCCB কপি", "\uD83D\uDCCB Copy", "\uD83D\uDCCB Salin"],
+  copied: ["\u2713 কপি হয়েছে", "\u2713 Copied", "\u2713 Disalin"],
   pick_first: ["আগে ওপর থেকে একটা প্যাকেজ বেছে নিন।", "Choose a package above first.", "Sila pilih pakej di atas dahulu."]
 };
 function tx(k){ return X[k][{bn:0, en:1, ms:2}[getLang()]]; }
@@ -173,6 +178,7 @@ function updateAmt(){
   } else { $("amt").textContent = ""; }
   $("payHow").textContent = t(m.how);
   $("payNum").textContent = m.num;
+  $("copyBtn").textContent = tx("copy"); $("copyBtn").className = "cp";
   $("payName").textContent = m.holder ? t("p_name") + ": " + m.holder : (m.name || "");
   $("trxLabel").textContent = t(m.trx);
   $("sndLabel").textContent = t(m.sndL);
@@ -214,6 +220,18 @@ function renderAll(){
   $("msg").textContent = ""; $("pmsg").textContent = "";
 }
 window.onLangChange = function () { try { localStorage.removeItem("kb_cur_o"); } catch (e) {} renderAll(); };
+$("copyBtn").onclick = function () {
+  var num = $("payNum").textContent, btn = $("copyBtn");
+  function ok(){ btn.textContent = tx("copied"); btn.className = "cp done"; setTimeout(function(){ btn.textContent = tx("copy"); btn.className = "cp"; }, 2000); }
+  function fallback(){
+    var ta = document.createElement("textarea"); ta.value = num; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); ok(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(num).then(ok, fallback);
+  else fallback();
+};
 function pickCur(c){ try { localStorage.setItem("kb_cur_o", c); } catch (e) {} renderAll(); }
 $("cBDT").onclick = function () { pickCur("BDT"); };
 $("cMYR").onclick = function () { pickCur("MYR"); };
