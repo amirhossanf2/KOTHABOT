@@ -55,6 +55,11 @@
 
 <div class="box b2">
   <h2 data-i18n="d_pay_h">প্যাকেজ ও পেমেন্ট</h2>
+  <div style="background:#fff7ed;border:2px solid #f59e0b;color:#92400e;padding:12px;border-radius:10px;font-size:14px;line-height:1.5;margin:8px 0 12px">
+    <b>বাংলা:</b> Kothabot এখন শুরুর পর্বে (বেটা) আছে। WhatsApp ও Messenger সংযোগ এখনো চালু হয়নি। আমরা নিশ্চিত না জানানো পর্যন্ত টাকা পাঠাবেন না।<br>
+    <b>English:</b> Kothabot is in early beta. WhatsApp and Messenger connection is not live yet. Please do not send any payment until we confirm.<br>
+    <b>Melayu:</b> Kothabot masih dalam fasa beta. Sambungan WhatsApp dan Messenger belum aktif. Sila jangan buat pembayaran sehingga kami sahkan.
+  </div>
   <p id="needBiz" class="soon" data-i18n="d_need_biz">আগে ওপরে ব্যবসার তথ্য সংরক্ষণ করুন।</p>
   <div id="plansWrap" style="display:none">
     <label data-i18n="d_plan">প্যাকেজ বেছে নিন</label>
@@ -93,7 +98,13 @@
 
 <div class="box b3">
   <h2 data-i18n="d_ch_h">চ্যানেল সংযোগ</h2>
-  <div class="soon" data-i18n="d_ch_soon">WhatsApp ও Messenger সংযোগ শীঘ্রই আসছে।</div>
+  <h3 style="margin:8px 0 4px;font-size:16px">Messenger</h3>
+  <p class="hint" id="chInfo"></p>
+  <button class="go" id="fbBtn" type="button"></button>
+  <div class="msg" id="chMsg"></div>
+  <div id="chPending"></div>
+  <div id="chList"></div>
+  <div class="soon" id="chWa" style="margin-top:12px"></div>
 </div>
 
 <script src="/lang.js"></script>
@@ -110,10 +121,10 @@ const X = {
   home: ["হোম", "Home", "Utama"],
   pick: ["বেছে নিন", "Select", "Pilih"],
   picked: ["বাছা হয়েছে ✓", "Selected ✓", "Dipilih ✓"],
-  region_BDT: ["🇧🇩 বাংলাদেশ পেমেন্ট (৳)", "🇧🇩 Bangladesh payment (৳)", "🇧🇩 Pembayaran Bangladesh (৳)"],
-  region_MYR: ["🇲🇾 মালয়েশিয়া পেমেন্ট (RM)", "🇲🇾 Malaysia payment (RM)", "🇲🇾 Pembayaran Malaysia (RM)"],
-  copy: ["📋 কপি", "📋 Copy", "📋 Salin"],
-  copied: ["✓ কপি হয়েছে", "✓ Copied", "✓ Disalin"],
+  region_BDT: ["\uD83C\uDDE7\uD83C\uDDE9 বাংলাদেশ পেমেন্ট (৳)", "\uD83C\uDDE7\uD83C\uDDE9 Bangladesh payment (৳)", "\uD83C\uDDE7\uD83C\uDDE9 Pembayaran Bangladesh (৳)"],
+  region_MYR: ["\uD83C\uDDF2\uD83C\uDDFE মালয়েশিয়া পেমেন্ট (RM)", "\uD83C\uDDF2\uD83C\uDDFE Malaysia payment (RM)", "\uD83C\uDDF2\uD83C\uDDFE Pembayaran Malaysia (RM)"],
+  copy: ["\uD83D\uDCCB কপি", "\uD83D\uDCCB Copy", "\uD83D\uDCCB Salin"],
+  copied: ["\u2713 কপি হয়েছে", "\u2713 Copied", "\u2713 Disalin"],
   pick_first: ["আগে ওপর থেকে একটা প্যাকেজ বেছে নিন।", "Choose a package above first.", "Sila pilih pakej di atas dahulu."]
 };
 function tx(k){ return X[k][{bn:0, en:1, ms:2}[getLang()]]; }
@@ -127,6 +138,87 @@ function curNow(){
   var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
   return tz === "Asia/Dhaka" ? "BDT" : "MYR";
 }
+const CH = {
+  info: ["আপনার Facebook Page যুক্ত করুন। বোতাম চেপে Facebook-এ অনুমতি দিন, তারপর পেজ বেছে নিন। আপনি যে পেজের অ্যাডমিন, শুধু সেটাই যুক্ত হবে।", "Connect your Facebook Page. Press the button, allow access on Facebook, then choose your page. Only pages you manage can be connected.", "Sambungkan Halaman Facebook anda. Tekan butang, benarkan akses di Facebook, kemudian pilih halaman anda. Hanya halaman yang anda urus boleh disambungkan."],
+  btn: ["Facebook দিয়ে পেজ যুক্ত করুন", "Connect Facebook Page", "Sambung Halaman Facebook"],
+  need_biz: ["আগে ওপরে ব্যবসার তথ্য সংরক্ষণ করুন।", "Save your business information above first.", "Simpan maklumat perniagaan di atas dahulu."],
+  pick: ["এই পেজগুলো পাওয়া গেছে। যেটা যুক্ত করবেন সেটা বেছে নিন:", "These pages were found. Choose the one to connect:", "Halaman ini ditemui. Pilih yang hendak disambungkan:"],
+  connect: ["যুক্ত করুন", "Connect", "Sambung"],
+  connected_h: ["যুক্ত পেজ:", "Connected pages:", "Halaman bersambung:"],
+  disc: ["বিচ্ছিন্ন করুন", "Disconnect", "Putuskan"],
+  disc_q: ["এই পেজ বিচ্ছিন্ন করবেন? বট আর উত্তর দেবে না।", "Disconnect this page? The bot will stop replying.", "Putuskan halaman ini? Bot akan berhenti membalas."],
+  wa: ["WhatsApp সংযোগ শীঘ্রই আসছে।", "WhatsApp connection is coming soon.", "Sambungan WhatsApp akan tiba tidak lama lagi."],
+  ok: ["Facebook থেকে ফিরে এসেছেন। নিচ থেকে পেজ বেছে নিন।", "Back from Facebook. Choose a page below.", "Kembali dari Facebook. Pilih halaman di bawah."],
+  none: ["কোনো পেজ পাওয়া যায়নি। আপনি কি পেজের অ্যাডমিন? আবার চেষ্টা করুন।", "No pages found. Are you an admin of the page? Try again.", "Tiada halaman ditemui. Adakah anda admin halaman? Cuba lagi."],
+  cancel: ["Facebook-এ অনুমতি দেওয়া হয়নি।", "Access was not allowed on Facebook.", "Akses tidak dibenarkan di Facebook."],
+  err: ["সংযোগ করা যায়নি। আবার চেষ্টা করুন।", "Could not connect. Please try again.", "Tidak dapat menyambung. Sila cuba lagi."],
+  setup: ["এই সুবিধা এখনো চালু করা হয়নি।", "This feature is not switched on yet.", "Ciri ini belum diaktifkan."],
+  done: ["পেজ যুক্ত হয়েছে ✓", "Page connected ✓", "Halaman disambungkan ✓"],
+  busy: ["অপেক্ষা করুন...", "Please wait...", "Sila tunggu..."]
+};
+function ch(k){ return CH[k][{bn:0, en:1, ms:2}[getLang()]]; }
+let chState = { pending: [], connected: [] };
+async function fbApi(action, body){
+  const { data: s } = await sb.auth.getSession();
+  if (!s.session) { location.href = "/auth.html"; throw new Error("login"); }
+  const r = await fetch("/api/fb?action=" + action, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + s.session.access_token },
+    body: JSON.stringify(body || {})
+  });
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+  return j;
+}
+function chMsg(cls, text){ const m = $("chMsg"); m.className = "msg" + (cls ? " " + cls : ""); m.textContent = text || ""; }
+function renderChannels(){
+  $("chInfo").textContent = ch("info");
+  $("fbBtn").textContent = ch("btn");
+  $("fbBtn").disabled = !bizId;
+  $("chWa").textContent = ch("wa");
+  const pend = $("chPending"); pend.textContent = "";
+  if (chState.pending.length) {
+    const h = document.createElement("p"); h.textContent = ch("pick"); h.style.fontWeight = "700"; pend.appendChild(h);
+    chState.pending.forEach(p => {
+      const d = document.createElement("div"); d.className = "row";
+      const n = document.createElement("span"); n.textContent = p.page_name + " (" + p.page_id + ") "; d.appendChild(n);
+      const b = document.createElement("button"); b.type = "button"; b.className = "cp"; b.textContent = ch("connect");
+      b.onclick = async () => {
+        b.disabled = true; chMsg("", ch("busy"));
+        try { await fbApi("select", { page_id: p.page_id }); chMsg("ok", ch("done")); await loadChannels(); }
+        catch (e) { b.disabled = false; chMsg("err", e.message); }
+      };
+      d.appendChild(b); pend.appendChild(d);
+    });
+  }
+  const list = $("chList"); list.textContent = "";
+  if (chState.connected.length) {
+    const h = document.createElement("p"); h.textContent = ch("connected_h"); h.style.fontWeight = "700"; list.appendChild(h);
+    chState.connected.forEach(p => {
+      const d = document.createElement("div"); d.className = "row";
+      const n = document.createElement("span"); n.textContent = "✓ " + p.page_name + " (" + p.page_id + ") "; d.appendChild(n);
+      const b = document.createElement("button"); b.type = "button"; b.className = "cp"; b.textContent = ch("disc");
+      b.onclick = async () => {
+        if (!confirm(ch("disc_q"))) return;
+        b.disabled = true; chMsg("", ch("busy"));
+        try { await fbApi("disconnect", { page_id: p.page_id }); chMsg("", ""); await loadChannels(); }
+        catch (e) { b.disabled = false; chMsg("err", e.message); }
+      };
+      d.appendChild(b); list.appendChild(d);
+    });
+  }
+}
+async function loadChannels(){
+  if (!bizId) { chState = { pending: [], connected: [] }; renderChannels(); return; }
+  try { chState = await fbApi("pages"); } catch (e) { chState = { pending: [], connected: [] }; }
+  renderChannels();
+}
+$("fbBtn").onclick = async () => {
+  $("fbBtn").disabled = true; chMsg("", ch("busy"));
+  try { const j = await fbApi("start"); location.href = j.url; }
+  catch (e) { $("fbBtn").disabled = false; chMsg("err", e.message); }
+};
+
 const FEAT = { basic: ["h_ch1", "h_m500"], standard: ["h_ch2", "h_m2000"], pro: ["h_chall", "h_m10000"] };
 
 let user = null, bizId = null, plans = [], selPlan = null, payRows = [], subPlan = null;
@@ -161,7 +253,7 @@ function renderPlans(){
   const box = $("plans"); box.textContent = "";
   plans.forEach(p => {
     const c = document.createElement("div"); c.className = "pcard p-" + p.id + (selPlan === p.id ? " sel" : "");
-    if (p.id === "pro") { const st = document.createElement("span"); st.className = "star"; st.textContent = "★ " + t("h_best"); c.appendChild(st); }
+    if (p.id === "pro") { const st = document.createElement("span"); st.className = "star"; st.textContent = "\u2605 " + t("h_best"); c.appendChild(st); }
     const h = document.createElement("h3"); h.textContent = p.name; c.appendChild(h);
     const pp = document.createElement("div"); pp.className = "pp";
     pp.textContent = curNow() === "MYR" ? "RM " + Number(p.price_myr) : "৳" + Number(p.price_bdt).toLocaleString("en-US");
@@ -233,7 +325,7 @@ async function loadSub(){
 function renderAll(){
   $("homeL").textContent = tx("home");
   renderHello(); renderSub();
-  buildMethods(); renderPlans(); showPayForm(); updateAmt(); renderPayments();
+  buildMethods(); renderPlans(); showPayForm(); updateAmt(); renderPayments(); renderChannels();
   $("msg").textContent = ""; $("pmsg").textContent = "";
 }
 window.onLangChange = function () { try { localStorage.removeItem("kb_cur_o"); } catch (e) {} renderAll(); };
@@ -270,6 +362,13 @@ async function init(){
     $("web").value = b.website_url || ""; $("pgid").value = b.fb_page_id || "";
   }
   renderAll(); loadPayments(); loadSub();
+  const fbq = new URLSearchParams(location.search).get("fb");
+  await loadChannels();
+  if (fbq) {
+    if (fbq === "ok") chMsg(chState.pending.length ? "ok" : "err", chState.pending.length ? ch("ok") : ch("none"));
+    else chMsg("err", ch(fbq === "cancel" ? "cancel" : fbq === "setup" ? "setup" : "err"));
+    try { history.replaceState(null, "", "/dashboard"); } catch (e) {}
+  }
 }
 $("method").onchange = updateAmt;
 
@@ -290,7 +389,7 @@ $("f").onsubmit = async (e) => {
     msg.textContent = (error.message || "").indexOf("businesses_fb_page_id_key") >= 0 ? t("d_pg_dup") : t("err") + error.message;
     return;
   }
-  if (!bizId && data) { bizId = data.id; showPayForm(); }
+  if (!bizId && data) { bizId = data.id; showPayForm(); renderChannels(); }
   msg.className = "msg ok"; msg.textContent = t("d_saved");
 };
 
