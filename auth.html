@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kothabot - লগইন / সাইন আপ</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;background:#f0fdfa;color:#134e4a}
+  header{background:#0f766e;color:#fff;padding:14px 20px;font-size:20px;font-weight:700}
+  header a{color:#fff;text-decoration:none}
+  .box{max-width:400px;margin:30px auto;background:#fff;padding:24px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  .tabs{display:flex;margin-bottom:18px}
+  .tabs button{flex:1;padding:10px;border:0;background:#e2e8f0;font-size:16px;cursor:pointer}
+  .tabs button.on{background:#0f766e;color:#fff}
+  label{display:block;margin:12px 0 4px;font-size:14px}
+  input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+  .go{width:100%;margin-top:18px;padding:13px;border:0;border-radius:8px;background:#0f766e;color:#fff;font-size:17px;cursor:pointer}
+  .go:disabled{opacity:.6}
+  #msg{margin-top:14px;font-size:14px;min-height:20px}
+  .err{color:#b91c1c}.ok{color:#15803d}
+</style>
+</head>
+<body>
+<header><a href="/">Kothabot</a></header>
+<div class="box">
+  <div class="tabs">
+    <button id="tLogin" class="on" type="button">লগইন</button>
+    <button id="tSignup" type="button">নতুন অ্যাকাউন্ট</button>
+  </div>
+  <form id="f">
+    <label for="email">ইমেইল</label>
+    <input id="email" type="email" required autocomplete="email">
+    <label for="pw">পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+    <input id="pw" type="password" minlength="6" required autocomplete="current-password">
+    <button class="go" id="go" type="submit">লগইন করুন</button>
+  </form>
+  <div id="msg"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb = supabase.createClient(
+  "https://dnlpvyvnrxkgawlgjqxh.supabase.co",
+  "sb_publishable_Z1cOeHPlK-8jF1X0V_o1hA_RXPcwnce"
+);
+let mode = "login";
+const $ = id => document.getElementById(id);
+function setMode(m){
+  mode = m;
+  $("tLogin").className = m==="login" ? "on" : "";
+  $("tSignup").className = m==="signup" ? "on" : "";
+  $("go").textContent = m==="login" ? "লগইন করুন" : "অ্যাকাউন্ট খুলুন";
+  $("msg").textContent = "";
+}
+$("tLogin").onclick = () => setMode("login");
+$("tSignup").onclick = () => setMode("signup");
+
+sb.auth.getSession().then(({data}) => { if (data.session) location.href = "/dashboard.html"; });
+
+$("f").onsubmit = async (e) => {
+  e.preventDefault();
+  const email = $("email").value.trim(), password = $("pw").value;
+  const msg = $("msg"); $("go").disabled = true; msg.className = ""; msg.textContent = "অপেক্ষা করুন...";
+  let res;
+  if (mode === "login") {
+    res = await sb.auth.signInWithPassword({ email, password });
+  } else {
+    res = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + "/dashboard.html" } });
+  }
+  $("go").disabled = false;
+  if (res.error) { msg.className = "err"; msg.textContent = "সমস্যা: " + res.error.message; return; }
+  if (mode === "signup" && !res.data.session) {
+    msg.className = "ok"; msg.textContent = "আপনার ইমেইলে একটি লিংক পাঠানো হয়েছে। লিংকে ট্যাপ করে অ্যাকাউন্ট চালু করুন।";
+    return;
+  }
+  location.href = "/dashboard.html";
+};
+</script>
+</body>
+</html>
