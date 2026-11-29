@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kothabot - অ্যাডমিন</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;background:#f1f5f9;color:#0f172a}
+  header{background:#0f172a;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  header small{opacity:.7;word-break:break-all}
+  .wrap{max-width:640px;margin:18px auto;padding:0 12px}
+  .card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+  .line{margin:3px 0;font-size:14px}
+  .big{font-size:18px;font-weight:700}
+  .tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:#e2e8f0}
+  .tag.pending{background:#fde68a}.tag.verified{background:#bbf7d0}.tag.rejected{background:#fecaca}
+  button{border:0;border-radius:8px;padding:10px 14px;font-size:15px;cursor:pointer;margin:8px 8px 0 0}
+  .ok{background:#15803d;color:#fff}.no{background:#b91c1c;color:#fff}.sh{background:#e2e8f0}
+  button:disabled{opacity:.5}
+  img{max-width:100%;border-radius:8px;margin-top:10px;border:1px solid #e2e8f0}
+  #st{text-align:center;padding:20px}
+  .out{background:#fff;color:#0f172a;margin:0}
+</style>
+</head>
+<body>
+<header><div><b>Kothabot অ্যাডমিন</b><br><small id="who"></small></div><button class="out" id="out" type="button">লগআউট</button></header>
+<div class="wrap">
+  <div id="st">লোড হচ্ছে...</div>
+  <div id="list"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb = supabase.createClient(
+  "https://dnlpvyvnrxkgawlgjqxh.supabase.co",
+  "sb_publishable_Z1cOeHPlK-8jF1X0V_o1hA_RXPcwnce"
+);
+const $ = id => document.getElementById(id);
+const M = {bkash:"বিকাশ", nagad:"নগদ", rocket:"রকেট", tng:"Touch 'n Go", shopeepay:"ShopeePay", hlb:"Hong Leong Bank"};
+const S = {pending:"যাচাই বাকি", verified:"নিশ্চিত", rejected:"বাতিল"};
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+async function act(fn, id, msg){
+  if (!confirm(msg)) return;
+  const { error } = await sb.rpc(fn, { p_id: id });
+  if (error) { alert("সমস্যা: " + error.message); return; }
+  load();
+}
+
+async function load(){
+  const { data: s } = await sb.auth.getSession();
+  if (!s.session) { location.href = "/auth.html"; return; }
+  $("who").textContent = s.session.user.email;
+  const { data, error } = await sb.rpc("admin_list_payments");
+  const box = $("list"); box.textContent = "";
+  if (error) {
+    $("st").textContent = error.message.includes("not allowed") ? "এই পাতা শুধু অ্যাডমিনের জন্য।" : "সমস্যা: " + error.message;
+    return;
+  }
+  $("st").textContent = data.length ? "" : "এখনো কোনো পেমেন্ট নেই।";
+  data.forEach(p => {
+    const c = el("div", "card");
+    const amt = p.currency === "MYR" ? "RM " + p.amount_myr : p.amount_bdt + " টাকা";
+    const head = el("div", "big", amt + " · " + (M[p.method] || p.method));
+    c.appendChild(head);
+    const t = el("span", "tag " + p.status, S[p.status] || p.status);
+    const l0 = el("div", "line"); l0.appendChild(t); c.appendChild(l0);
+    c.appendChild(el("div", "line", "ব্যবসা: " + p.business_name));
+    c.appendChild(el("div", "line", "ইমেইল: " + (p.owner_email || "-")));
+    c.appendChild(el("div", "line", "প্যাকেজ: " + p.plan_id));
+    c.appendChild(el("div", "line", "প্রেরক: " + p.sender_number));
+    if (!String(p.trx_id).startsWith("SS")) c.appendChild(el("div", "line", "TrxID: " + p.trx_id));
+    c.appendChild(el("div", "line", "সময়: " + new Date(p.created_at).toLocaleString("bn-BD")));
+    const imgBox = el("div");
+    if (p.proof_path) {
+      const b = el("button", "sh", "স্ক্রিনশট দেখুন"); b.type = "button";
+      b.onclick = async () => {
+        if (imgBox.firstChild) { imgBox.textContent = ""; return; }
+        const r = await sb.storage.from("payment-proofs").createSignedUrl(p.proof_path, 300);
+        if (r.error) { alert("ছবি খোলা যায়নি: " + r.error.message); return; }
+        const im = document.createElement("img"); im.src = r.data.signedUrl; imgBox.appendChild(im);
+      };
+      c.appendChild(b);
+    }
+    if (p.status === "pending") {
+      const ok = el("button", "ok", "নিশ্চিত করুন"); ok.type = "button";
+      ok.onclick = () => act("admin_verify_payment", p.id, "টাকা এসেছে কি না মিলিয়ে নিয়েছেন? নিশ্চিত করলে প্যাকেজ ৩০ দিনের জন্য চালু হবে।");
+      const no = el("button", "no", "বাতিল"); no.type = "button";
+      no.onclick = () => act("admin_reject_payment", p.id, "এই পেমেন্ট বাতিল করবেন?");
+      c.appendChild(ok); c.appendChild(no);
+    }
+    c.appendChild(imgBox);
+    box.appendChild(c);
+  });
+}
+$("out").onclick = async () => { await sb.auth.signOut(); location.href = "/auth.html"; };
+load();
+</script>
+</body>
+</html>
