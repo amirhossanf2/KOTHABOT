@@ -33,8 +33,9 @@
   .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#f59e0b;color:#fff;font-size:12px;font-weight:700;padding:3px 14px;border-radius:99px;white-space:nowrap}
   .price{font-size:28px;font-weight:800;margin:8px 0;color:#0f172a}
   .per{font-size:14px;color:#475569;margin:-4px 0 10px}
-  .curlink{text-align:center;margin:18px 0 0;font-size:14px}
-  .curlink a{color:#0f766e;font-weight:600}
+  .cur{display:flex;justify-content:center;margin:0 auto 20px;width:max-content;max-width:100%;background:#fff;border-radius:99px;padding:4px;box-shadow:0 4px 12px rgba(15,118,110,.18)}
+  .cur button{border:0;background:transparent;color:#0f766e;font-weight:700;font-size:15px;padding:10px 20px;border-radius:99px;cursor:pointer;font-family:inherit}
+  .cur button.on{background:linear-gradient(90deg,#0f766e,#14b8a6);color:#fff;box-shadow:0 3px 10px rgba(15,118,110,.4)}
   .plan ul{list-style:none;padding:0;margin:0 0 16px;font-size:15px;color:#334155}
   .plan li{padding:4px 0}
   .plan li:before{content:"\2713 ";color:var(--c);font-weight:700}
@@ -66,6 +67,7 @@
 
 <section>
   <h2 data-i18n="h_plans">প্যাকেজ</h2>
+  <div class="cur"><button type="button" id="cBDT">&#127463;&#127465; &#2547; BDT</button><button type="button" id="cMYR">&#127474;&#127486; RM MYR</button></div>
   <div class="grid">
     <div class="card plan basic">
       <h3>Basic</h3>
@@ -87,7 +89,6 @@
       <a class="btn" href="/auth.html" data-plan="pro" data-i18n="h_buy">নিন</a>
     </div>
   </div>
-  <div class="curlink"><a href="#" id="curAlt"></a></div>
   <div class="note" data-i18n="h_meta">WhatsApp-এর মেসেজ ফি Meta আলাদাভাবে নেয়।</div>
 </section>
 
@@ -109,10 +110,6 @@ var WA = {
 var DASH = ["ড্যাশবোর্ড", "Dashboard", "Papan pemuka"];
 var loggedIn = false;
 var navBtn = document.getElementById("navBtn");
-var ALT = {
-  BDT: ["RM-এ দাম দেখুন", "See prices in RM", "Lihat harga dalam RM"],
-  MYR: ["৳-তে দাম দেখুন", "See prices in ৳", "Lihat harga dalam ৳"]
-};
 function curNow(){
   var o = null;
   try { o = localStorage.getItem("kb_cur_o"); } catch (e) {}
@@ -129,13 +126,12 @@ function paintCur(){
   document.querySelectorAll(".price").forEach(function (p) {
     p.textContent = p.getAttribute(c === "MYR" ? "data-myr" : "data-bdt");
   });
-  document.getElementById("curAlt").textContent = ALT[c][{ bn: 0, en: 1, ms: 2 }[getLang()]];
+  document.getElementById("cBDT").className = c === "BDT" ? "on" : "";
+  document.getElementById("cMYR").className = c === "MYR" ? "on" : "";
 }
-document.getElementById("curAlt").onclick = function (e) {
-  e.preventDefault();
-  try { localStorage.setItem("kb_cur_o", curNow() === "BDT" ? "MYR" : "BDT"); } catch (x) {}
-  paintCur();
-};
+function pickCur(c){ try { localStorage.setItem("kb_cur_o", c); } catch (e) {} paintCur(); }
+document.getElementById("cBDT").onclick = function () { pickCur("BDT"); };
+document.getElementById("cMYR").onclick = function () { pickCur("MYR"); };
 function idx(){ return { bn: 0, en: 1, ms: 2 }[getLang()]; }
 function paintAll() {
   paintCur();
