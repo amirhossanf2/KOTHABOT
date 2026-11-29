@@ -22,14 +22,31 @@
   img{max-width:100%;border-radius:8px;margin-top:10px;border:1px solid #e2e8f0}
   #st{text-align:center;padding:20px}
   .out{background:#fff;color:#0f172a;margin:0}
+  #login{max-width:380px;margin:40px auto}
+  #login h2{margin-top:0}
+  #login label{display:block;margin:12px 0 4px;font-size:14px}
+  #login input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+  #login .go{width:100%;margin:16px 0 0;background:#0f172a;color:#fff;padding:13px;font-size:17px}
+  #lmsg{margin-top:12px;font-size:14px;color:#b91c1c}
 </style>
 </head>
 <body>
-<header><div><b>Kothabot অ্যাডমিন</b><br><small id="who"></small></div><button class="out" id="out" type="button">লগআউট</button></header>
+<header><div><b>Kothabot অ্যাডমিন</b><br><small id="who"></small></div><button class="out" id="out" type="button" style="display:none">লগআউট</button></header>
+
 <div class="wrap">
-  <div id="st">লোড হচ্ছে...</div>
+  <form id="login" class="card" style="display:none">
+    <h2>অ্যাডমিন লগইন</h2>
+    <label for="em">ইমেইল</label>
+    <input id="em" type="email" autocomplete="username" required>
+    <label for="pw">পাসওয়ার্ড</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button class="go" id="lgo" type="submit">ঢুকুন</button>
+    <div id="lmsg"></div>
+  </form>
+  <div id="st"></div>
   <div id="list"></div>
 </div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const sb = supabase.createClient(
@@ -41,6 +58,14 @@ const M = {bkash:"বিকাশ", nagad:"নগদ", rocket:"রকেট", tn
 const S = {pending:"যাচাই বাকি", verified:"নিশ্চিত", rejected:"বাতিল"};
 function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+function showLogin(){
+  $("login").style.display = "block";
+  $("out").style.display = "none";
+  $("who").textContent = "";
+  $("list").textContent = "";
+  $("st").textContent = "";
+}
+
 async function act(fn, id, msg){
   if (!confirm(msg)) return;
   const { error } = await sb.rpc(fn, { p_id: id });
@@ -50,20 +75,22 @@ async function act(fn, id, msg){
 
 async function load(){
   const { data: s } = await sb.auth.getSession();
-  if (!s.session) { location.href = "/auth.html"; return; }
+  if (!s.session) { showLogin(); return; }
+  $("login").style.display = "none";
+  $("out").style.display = "inline-block";
   $("who").textContent = s.session.user.email;
+  $("st").textContent = "লোড হচ্ছে...";
   const { data, error } = await sb.rpc("admin_list_payments");
   const box = $("list"); box.textContent = "";
   if (error) {
-    $("st").textContent = error.message.includes("not allowed") ? "এই পাতা শুধু অ্যাডমিনের জন্য।" : "সমস্যা: " + error.message;
+    $("st").textContent = error.message.includes("not allowed") ? "এই অ্যাকাউন্ট অ্যাডমিন নয়। লগআউট করে অ্যাডমিন ইমেইল দিয়ে ঢুকুন।" : "সমস্যা: " + error.message;
     return;
   }
   $("st").textContent = data.length ? "" : "এখনো কোনো পেমেন্ট নেই।";
   data.forEach(p => {
     const c = el("div", "card");
     const amt = p.currency === "MYR" ? "RM " + p.amount_myr : p.amount_bdt + " টাকা";
-    const head = el("div", "big", amt + " · " + (M[p.method] || p.method));
-    c.appendChild(head);
+    c.appendChild(el("div", "big", amt + " · " + (M[p.method] || p.method)));
     const t = el("span", "tag " + p.status, S[p.status] || p.status);
     const l0 = el("div", "line"); l0.appendChild(t); c.appendChild(l0);
     c.appendChild(el("div", "line", "ব্যবসা: " + p.business_name));
@@ -94,7 +121,17 @@ async function load(){
     box.appendChild(c);
   });
 }
-$("out").onclick = async () => { await sb.auth.signOut(); location.href = "/auth.html"; };
+
+$("login").onsubmit = async (e) => {
+  e.preventDefault();
+  $("lmsg").textContent = ""; $("lgo").disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email: $("em").value.trim(), password: $("pw").value });
+  $("lgo").disabled = false;
+  if (error) { $("lmsg").textContent = "ইমেইল বা পাসওয়ার্ড ঠিক নয়।"; return; }
+  $("pw").value = "";
+  load();
+};
+$("out").onclick = async () => { await sb.auth.signOut(); showLogin(); };
 load();
 </script>
 </body>
