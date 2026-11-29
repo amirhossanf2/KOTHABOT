@@ -12,6 +12,12 @@
   .numrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .cp{border:2px solid #be185d;background:#fff;color:#be185d;font-weight:700;font-size:14px;padding:7px 14px;border-radius:10px;cursor:pointer;font-family:inherit}
   .cp.done{background:#16a34a;border-color:#16a34a;color:#fff}
+  .webrow{display:flex;gap:8px;align-items:stretch}
+  .webrow input{flex:1;min-width:0}
+  .webbtn{border:0;background:linear-gradient(90deg,#8b5cf6,#6366f1);color:#fff;font-weight:700;font-size:14px;padding:0 14px;border-radius:8px;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .webbtn:disabled{opacity:.5}
+  .hint{font-size:13px;color:#64748b;margin:6px 0 0}
+  .warnbox{display:none;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;padding:10px;border-radius:8px;font-size:13px;margin-top:8px}
 </style>
 </head>
 <body data-title="d_title">
@@ -27,10 +33,21 @@
   <form id="f">
     <label for="name" data-i18n="d_biz_name">ব্যবসার নাম</label>
     <input id="name" required>
-    <label for="desc" data-i18n="d_biz_desc">ব্যবসা সম্পর্কে ছোট বিবরণ</label>
-    <input id="desc">
+    <label for="web" data-i18n="d_web">আপনার ওয়েবসাইটের লিংক (ঐচ্ছিক)</label>
+    <div class="webrow">
+      <input id="web" type="url" inputmode="url" autocomplete="off" placeholder="https://">
+      <button class="webbtn" id="webBtn" type="button" data-i18n="d_web_btn">তথ্য আনুন</button>
+    </div>
+    <p class="hint" data-i18n="d_web_hint"></p>
+    <div class="msg" id="wmsg"></div>
+    <label for="desc" data-i18n="d_biz_desc">বিবরণ</label>
+    <textarea id="desc" data-i18n-ph="d_biz_desc_ph" style="min-height:200px"></textarea>
+    <div class="warnbox" id="wwarn" data-i18n="d_web_warn"></div>
     <label for="faq" data-i18n="d_biz_faq">সাধারণ প্রশ্ন ও উত্তর</label>
     <textarea id="faq"></textarea>
+    <label for="pgid" data-i18n="d_pg">Facebook Page ID</label>
+    <input id="pgid" inputmode="numeric" autocomplete="off">
+    <p class="hint" data-i18n="d_pg_hint"></p>
     <button class="go" type="submit" data-i18n="d_save">সংরক্ষণ করুন</button>
   </form>
   <div class="msg" id="msg"></div>
@@ -93,10 +110,10 @@ const X = {
   home: ["হোম", "Home", "Utama"],
   pick: ["বেছে নিন", "Select", "Pilih"],
   picked: ["বাছা হয়েছে ✓", "Selected ✓", "Dipilih ✓"],
-  region_BDT: ["\uD83C\uDDE7\uD83C\uDDE9 বাংলাদেশ পেমেন্ট (৳)", "\uD83C\uDDE7\uD83C\uDDE9 Bangladesh payment (৳)", "\uD83C\uDDE7\uD83C\uDDE9 Pembayaran Bangladesh (৳)"],
-  region_MYR: ["\uD83C\uDDF2\uD83C\uDDFE মালয়েশিয়া পেমেন্ট (RM)", "\uD83C\uDDF2\uD83C\uDDFE Malaysia payment (RM)", "\uD83C\uDDF2\uD83C\uDDFE Pembayaran Malaysia (RM)"],
-  copy: ["\uD83D\uDCCB কপি", "\uD83D\uDCCB Copy", "\uD83D\uDCCB Salin"],
-  copied: ["\u2713 কপি হয়েছে", "\u2713 Copied", "\u2713 Disalin"],
+  region_BDT: ["🇧🇩 বাংলাদেশ পেমেন্ট (৳)", "🇧🇩 Bangladesh payment (৳)", "🇧🇩 Pembayaran Bangladesh (৳)"],
+  region_MYR: ["🇲🇾 মালয়েশিয়া পেমেন্ট (RM)", "🇲🇾 Malaysia payment (RM)", "🇲🇾 Pembayaran Malaysia (RM)"],
+  copy: ["📋 কপি", "📋 Copy", "📋 Salin"],
+  copied: ["✓ কপি হয়েছে", "✓ Copied", "✓ Disalin"],
   pick_first: ["আগে ওপর থেকে একটা প্যাকেজ বেছে নিন।", "Choose a package above first.", "Sila pilih pakej di atas dahulu."]
 };
 function tx(k){ return X[k][{bn:0, en:1, ms:2}[getLang()]]; }
@@ -144,7 +161,7 @@ function renderPlans(){
   const box = $("plans"); box.textContent = "";
   plans.forEach(p => {
     const c = document.createElement("div"); c.className = "pcard p-" + p.id + (selPlan === p.id ? " sel" : "");
-    if (p.id === "pro") { const st = document.createElement("span"); st.className = "star"; st.textContent = "\u2605 " + t("h_best"); c.appendChild(st); }
+    if (p.id === "pro") { const st = document.createElement("span"); st.className = "star"; st.textContent = "★ " + t("h_best"); c.appendChild(st); }
     const h = document.createElement("h3"); h.textContent = p.name; c.appendChild(h);
     const pp = document.createElement("div"); pp.className = "pp";
     pp.textContent = curNow() === "MYR" ? "RM " + Number(p.price_myr) : "৳" + Number(p.price_bdt).toLocaleString("en-US");
@@ -250,6 +267,7 @@ async function init(){
   if (rows && rows.length) {
     const b = rows[0]; bizId = b.id;
     $("name").value = b.name || ""; $("desc").value = b.description || ""; $("faq").value = b.faq || "";
+    $("web").value = b.website_url || ""; $("pgid").value = b.fb_page_id || "";
   }
   renderAll(); loadPayments(); loadSub();
 }
@@ -258,10 +276,20 @@ $("method").onchange = updateAmt;
 $("f").onsubmit = async (e) => {
   e.preventDefault();
   const msg = $("msg"); msg.className = "msg"; msg.textContent = t("d_saving");
-  const payload = { name: $("name").value.trim(), description: $("desc").value.trim(), faq: $("faq").value.trim(), owner_id: user.id };
+  const web = $("web").value.trim(), pg = $("pgid").value.trim();
+  if (web && !/^https?:\/\/\S+$/i.test(web)) { msg.className = "msg err"; msg.textContent = t("d_web_bad"); return; }
+  if (pg && !/^[0-9]{5,20}$/.test(pg)) { msg.className = "msg err"; msg.textContent = t("d_pg_bad"); return; }
+  const payload = {
+    name: $("name").value.trim(), description: $("desc").value.trim(), faq: $("faq").value.trim(),
+    website_url: web || null, fb_page_id: pg || null, owner_id: user.id
+  };
   const q = bizId ? sb.from("businesses").update(payload).eq("id", bizId) : sb.from("businesses").insert(payload).select().single();
   const { data, error } = await q;
-  if (error) { msg.className = "msg err"; msg.textContent = t("err") + error.message; return; }
+  if (error) {
+    msg.className = "msg err";
+    msg.textContent = (error.message || "").indexOf("businesses_fb_page_id_key") >= 0 ? t("d_pg_dup") : t("err") + error.message;
+    return;
+  }
   if (!bizId && data) { bizId = data.id; showPayForm(); }
   msg.className = "msg ok"; msg.textContent = t("d_saved");
 };
@@ -305,6 +333,30 @@ $("pf").onsubmit = async (e) => {
   }
   pm.className = "msg ok"; pm.textContent = t("d_done");
   $("trx").value = ""; $("snd").value = ""; $("shot").value = ""; loadPayments();
+};
+$("webBtn").onclick = async () => {
+  const wm = $("wmsg"), url = $("web").value.trim();
+  wm.className = "msg";
+  if (!/^https?:\/\/\S+$/i.test(url)) { wm.className = "msg err"; wm.textContent = t("d_web_bad"); return; }
+  if ($("desc").value.trim() && !confirm(t("d_web_replace"))) return;
+  $("webBtn").disabled = true; wm.textContent = t("d_web_busy");
+  try {
+    const { data: s } = await sb.auth.getSession();
+    if (!s.session) { location.href = "/auth.html"; return; }
+    const r = await fetch("/api/import-site", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + s.session.access_token },
+      body: JSON.stringify({ url: url })
+    });
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    if (!r.ok || !j.draft) throw new Error(j.error || ("HTTP " + r.status));
+    $("desc").value = j.draft;
+    $("wwarn").style.display = "block";
+    wm.className = "msg ok"; wm.textContent = t("d_web_done");
+  } catch (e) {
+    wm.className = "msg err"; wm.textContent = t("d_web_err") + e.message;
+  }
+  $("webBtn").disabled = false;
 };
 $("out").onclick = async () => { await sb.auth.signOut(); location.href = "/auth.html"; };
 init();
