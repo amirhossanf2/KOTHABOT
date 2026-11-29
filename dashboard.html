@@ -25,6 +25,7 @@
   .row{border-top:1px solid #e2e8f0;padding:10px 0;font-size:14px}
   .tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:#e2e8f0}
   .tag.verified{background:#bbf7d0}.tag.rejected{background:#fecaca}
+  small{color:#64748b}
 </style>
 </head>
 <body>
@@ -66,6 +67,8 @@
     <input id="trx" required autocomplete="off" placeholder="যেমন: ABC1D2E3F4">
     <label for="snd">যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
     <input id="snd" required inputmode="numeric" placeholder="01XXXXXXXXX">
+    <label for="shot">পেমেন্টের স্ক্রিনশট <small>(ঐচ্ছিক, সর্বোচ্চ ৩ MB)</small></label>
+    <input id="shot" type="file" accept="image/png,image/jpeg,image/webp">
     <button class="go" id="pgo" type="submit">পেমেন্ট জমা দিন</button>
   </form>
   <div class="msg" id="pmsg"></div>
@@ -155,9 +158,18 @@ $("pf").onsubmit = async (e) => {
   const snd = $("snd").value.trim();
   if (!/^[A-Z0-9]{8,12}$/.test(trx)) { pm.className = "msg err"; pm.textContent = "TrxID ঠিক নয়। মেসেজ থেকে দেখে আবার লিখুন।"; return; }
   if (!/^01[0-9]{9}$/.test(snd)) { pm.className = "msg err"; pm.textContent = "নম্বর ১১ সংখ্যার হতে হবে (01 দিয়ে শুরু)।"; return; }
+  const file = $("shot").files[0];
+  if (file && file.size > 3 * 1024 * 1024) { pm.className = "msg err"; pm.textContent = "স্ক্রিনশট ৩ MB-এর বেশি। ছোট ছবি দিন।"; return; }
   $("pgo").disabled = true;
+  let proof = null;
+  if (file) {
+    const ext = (file.type.split("/")[1] || "jpg").replace("jpeg", "jpg");
+    proof = user.id + "/" + method + "-" + trx + "." + ext;
+    const up = await sb.storage.from("payment-proofs").upload(proof, file, { upsert: false });
+    if (up.error) { $("pgo").disabled = false; pm.className = "msg err"; pm.textContent = "স্ক্রিনশট দেওয়া যায়নি: " + up.error.message; return; }
+  }
   const { error } = await sb.from("pending_payments").insert({
-    business_id: bizId, plan_id: p.id, method: method, trx_id: trx, sender_number: snd, amount_bdt: p.price_bdt
+    business_id: bizId, plan_id: p.id, method: method, trx_id: trx, sender_number: snd, amount_bdt: p.price_bdt, proof_path: proof
   });
   $("pgo").disabled = false;
   if (error) {
@@ -166,7 +178,7 @@ $("pf").onsubmit = async (e) => {
     return;
   }
   pm.className = "msg ok"; pm.textContent = "জমা হয়েছে ✓ আমরা যাচাই করে প্যাকেজ চালু করব।";
-  $("trx").value = ""; loadPayments();
+  $("trx").value = ""; $("shot").value = ""; loadPayments();
 };
 $("out").onclick = async () => { await sb.auth.signOut(); location.href = "/auth.html"; };
 init();
