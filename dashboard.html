@@ -3,12 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kothabot - ড্যাশবোর্ড</title>
+<title>Kothabot</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,sans-serif;background:#f0fdfa;color:#134e4a}
-  header{background:#0f766e;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
-  header b{font-size:20px}
+  header{background:#0f766e;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  header .brand{color:#fff;text-decoration:none;font-size:20px;font-weight:700}
+  header .hr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  header .home{color:#fff;text-decoration:none;border:1px solid #fff;padding:7px 12px;border-radius:8px;font-size:14px}
   header button{background:#fff;color:#0f766e;border:0;padding:8px 14px;border-radius:8px;cursor:pointer}
   .box{max-width:560px;margin:24px auto;background:#fff;padding:22px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
   h2{margin-top:0}
@@ -28,34 +30,49 @@
   small{color:#64748b}
   #qrWrap{display:none;margin-top:12px;text-align:center}
   #qrWrap img{max-width:260px;width:100%;border-radius:10px;border:1px solid #fbcfe8;background:#fff}
+  #plans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 4px}
+  .pcard{border:2px solid #cbd5e1;border-radius:12px;padding:12px 6px;text-align:center;background:#fff;min-width:0}
+  .pcard.sel{border-color:#0f766e;background:#f0fdfa}
+  .pcard h3{margin:0 0 4px}
+  .pcard .pp{font-size:16px;font-weight:700;margin:4px 0}
+  .pcard .pp small{display:block;font-size:12px;font-weight:400}
+  .pcard ul{list-style:none;padding:0;margin:6px 0 10px;font-size:13px;color:#475569}
+  .pcard button{width:100%;padding:8px 2px;border:1px solid #0f766e;background:#fff;color:#0f766e;border-radius:8px;font-size:13px;cursor:pointer}
+  .pcard.sel button{background:#0f766e;color:#fff}
 </style>
 </head>
-<body>
-<header><b>Kothabot</b><button id="out" type="button">লগআউট</button></header>
+<body data-title="d_title">
+<header>
+  <a class="brand" href="/">Kothabot</a>
+  <div class="hr"><span id="langSlot"></span><a class="home" id="homeL" href="/">Home</a><button id="out" type="button" data-i18n="d_logout">লগআউট</button></div>
+</header>
 
 <div class="box">
-  <p id="hello">লোড হচ্ছে...</p>
+  <p id="hello" data-i18n="d_loading">লোড হচ্ছে...</p>
   <p id="subStatus"></p>
-  <h2>আপনার ব্যবসার তথ্য</h2>
+  <h2 data-i18n="d_biz_h">আপনার ব্যবসার তথ্য</h2>
   <form id="f">
-    <label for="name">ব্যবসার নাম</label>
+    <label for="name" data-i18n="d_biz_name">ব্যবসার নাম</label>
     <input id="name" required>
-    <label for="desc">ব্যবসা সম্পর্কে ছোট বিবরণ</label>
+    <label for="desc" data-i18n="d_biz_desc">ব্যবসা সম্পর্কে ছোট বিবরণ</label>
     <input id="desc">
-    <label for="faq">সাধারণ প্রশ্ন ও উত্তর (দাম, সময়, ঠিকানা, ডেলিভারি ইত্যাদি)</label>
+    <label for="faq" data-i18n="d_biz_faq">সাধারণ প্রশ্ন ও উত্তর</label>
     <textarea id="faq"></textarea>
-    <button class="go" type="submit">সংরক্ষণ করুন</button>
+    <button class="go" type="submit" data-i18n="d_save">সংরক্ষণ করুন</button>
   </form>
   <div class="msg" id="msg"></div>
 </div>
 
 <div class="box">
-  <h2>প্যাকেজ ও পেমেন্ট</h2>
-  <p id="needBiz" class="soon">আগে ওপরে ব্যবসার তথ্য সংরক্ষণ করুন, তারপর পেমেন্ট করতে পারবেন।</p>
+  <h2 data-i18n="d_pay_h">প্যাকেজ ও পেমেন্ট</h2>
+  <p id="needBiz" class="soon" data-i18n="d_need_biz">আগে ওপরে ব্যবসার তথ্য সংরক্ষণ করুন।</p>
+  <div id="plansWrap" style="display:none">
+    <label data-i18n="d_plan">প্যাকেজ বেছে নিন</label>
+    <div id="plans"></div>
+    <p id="pickMsg" class="soon" style="display:none"></p>
+  </div>
   <form id="pf" style="display:none">
-    <label for="plan">প্যাকেজ বেছে নিন</label>
-    <select id="plan"></select>
-    <label for="method">কোন মাধ্যমে পাঠাবেন</label>
+    <label for="method" data-i18n="d_method">কোন মাধ্যমে পাঠাবেন</label>
     <select id="method"></select>
     <div class="pay">
       <div id="payHow"></div>
@@ -63,8 +80,8 @@
       <div id="payName" style="margin-top:4px"></div>
       <div id="amt" style="margin-top:6px"></div>
       <div id="qrWrap">
-        <div id="qrNote" style="font-size:14px;margin-bottom:6px">অথবা QR স্ক্যান করে পাঠান:</div>
-        <img id="qrImg" alt="QR কোড">
+        <div id="qrNote" style="font-size:14px;margin-bottom:6px" data-i18n="d_or_qr">অথবা QR স্ক্যান করে পাঠান:</div>
+        <img id="qrImg" alt="QR">
       </div>
     </div>
     <div id="trxBox">
@@ -73,20 +90,21 @@
     </div>
     <label for="snd" id="sndLabel"></label>
     <input id="snd" required>
-    <div id="myrNote" class="soon" style="display:none;margin-top:12px">টাকা পাঠানোর পর পেমেন্টের স্ক্রিনশট নিচে আপলোড করুন। স্ক্রিনশটে অ্যামাউন্ট আর সময় দেখা যেতে হবে।</div>
-    <label for="shot" id="shotLabel">পেমেন্টের স্ক্রিনশট <small>(ঐচ্ছিক, সর্বোচ্চ ৩ MB)</small></label>
+    <div id="myrNote" class="soon" style="display:none;margin-top:12px" data-i18n="d_myr_note"></div>
+    <label for="shot" id="shotLabel"></label>
     <input id="shot" type="file" accept="image/png,image/jpeg,image/webp">
-    <button class="go" id="pgo" type="submit">পেমেন্ট জমা দিন</button>
+    <button class="go" id="pgo" type="submit" data-i18n="d_submit">পেমেন্ট জমা দিন</button>
   </form>
   <div class="msg" id="pmsg"></div>
   <div id="plist"></div>
 </div>
 
 <div class="box">
-  <h2>চ্যানেল সংযোগ</h2>
-  <div class="soon">WhatsApp ও Messenger সংযোগ শীঘ্রই আসছে।</div>
+  <h2 data-i18n="d_ch_h">চ্যানেল সংযোগ</h2>
+  <div class="soon" data-i18n="d_ch_soon">WhatsApp ও Messenger সংযোগ শীঘ্রই আসছে।</div>
 </div>
 
+<script src="/lang.js"></script>
 <script src="/payments-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -96,128 +114,175 @@ const sb = supabase.createClient(
 );
 const $ = id => document.getElementById(id);
 const METHODS = window.PAY_METHODS || {};
-let user = null, bizId = null, plans = [];
-function cur(){ return METHODS[$("method").value]; }
-function mname(k){ return METHODS[k] ? METHODS[k].label : k; }
-function autoRef(){ return "SS" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase(); }
+const X = {
+  home: ["হোম", "Home", "Utama"],
+  pick: ["বেছে নিন", "Select", "Pilih"],
+  picked: ["বাছা হয়েছে ✓", "Selected ✓", "Dipilih ✓"],
+  pick_first: ["আগে ওপর থেকে একটা প্যাকেজ বেছে নিন।", "Choose a package above first.", "Sila pilih pakej di atas dahulu."]
+};
+function tx(k){ return X[k][{bn:0, en:1, ms:2}[getLang()]]; }
+const FEAT = { basic: ["h_ch1", "h_m500"], standard: ["h_ch2", "h_m2000"], pro: ["h_chall", "h_m10000"] };
 
+let user = null, bizId = null, plans = [], selPlan = null, payRows = [], subPlan = null;
+
+function cur(){ return METHODS[$("method").value]; }
+function lab(m){ return (m && typeof m.label === "object") ? (m.label[getLang()] || m.label.en) : (m ? m.label : ""); }
+function mname(k){ return METHODS[k] ? lab(METHODS[k]) : k; }
+function autoRef(){ return "SS" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase(); }
+function planObj(){ return plans.find(x => x.id === selPlan); }
+
+function renderHello(){ if (user) $("hello").textContent = t("d_welcome", { email: user.email }); }
+function renderSub(){
+  if (!user) return;
+  $("subStatus").textContent = subPlan ? t("d_sub_on", { plan: subPlan }) : t("d_sub_off");
+}
 function buildMethods(){
+  const keep = $("method").value;
+  const sel = $("method"); sel.textContent = "";
   const groups = {};
   Object.keys(METHODS).forEach(k => {
     const g = METHODS[k].group;
-    if (!groups[g]) { groups[g] = document.createElement("optgroup"); groups[g].label = g; $("method").appendChild(groups[g]); }
-    const o = document.createElement("option"); o.value = k; o.textContent = METHODS[k].label; groups[g].appendChild(o);
+    if (!groups[g]) { groups[g] = document.createElement("optgroup"); groups[g].label = t(g); sel.appendChild(groups[g]); }
+    const o = document.createElement("option"); o.value = k; o.textContent = lab(METHODS[k]); groups[g].appendChild(o);
+  });
+  if (keep && METHODS[keep]) sel.value = keep;
+}
+function renderPlans(){
+  const box = $("plans"); box.textContent = "";
+  plans.forEach(p => {
+    const c = document.createElement("div"); c.className = "pcard" + (selPlan === p.id ? " sel" : "");
+    const h = document.createElement("h3"); h.textContent = p.name; c.appendChild(h);
+    const pp = document.createElement("div"); pp.className = "pp";
+    pp.textContent = "৳" + Number(p.price_bdt).toLocaleString("en-US");
+    const sm = document.createElement("small"); sm.textContent = "RM " + Number(p.price_myr) + " " + t("h_month"); pp.appendChild(sm);
+    c.appendChild(pp);
+    const ul = document.createElement("ul");
+    (FEAT[p.id] || []).forEach(k => { const li = document.createElement("li"); li.textContent = t(k); ul.appendChild(li); });
+    c.appendChild(ul);
+    const b = document.createElement("button"); b.type = "button";
+    b.textContent = selPlan === p.id ? tx("picked") : tx("pick");
+    b.onclick = () => { selPlan = p.id; renderPlans(); showPayForm(); updateAmt(); };
+    c.appendChild(b);
+    box.appendChild(c);
   });
 }
 function showPayForm(){
   $("needBiz").style.display = bizId ? "none" : "block";
-  $("pf").style.display = bizId ? "block" : "none";
+  $("plansWrap").style.display = bizId ? "block" : "none";
+  $("pf").style.display = (bizId && selPlan) ? "block" : "none";
+  const pm = $("pickMsg");
+  pm.style.display = (bizId && !selPlan) ? "block" : "none";
+  pm.textContent = tx("pick_first");
 }
 function updateAmt(){
-  const m = cur(), p = plans.find(x => x.id === $("plan").value);
+  const m = cur(), p = planObj();
   if (!m) return;
   const myr = m.cur === "MYR";
-  const price = p ? (myr ? p.price_myr : p.price_bdt) : null;
-  $("amt").textContent = price != null ? "টাকার পরিমাণ: " + (myr ? "RM " + price : price + " টাকা") : "";
-  $("payHow").textContent = m.how;
+  if (p) {
+    const amt = myr ? "RM " + Number(p.price_myr) : t("d_bdt", { n: p.price_bdt });
+    $("amt").textContent = t("d_amount", { amt: amt });
+  } else { $("amt").textContent = ""; }
+  $("payHow").textContent = t(m.how);
   $("payNum").textContent = m.num;
-  $("payName").textContent = m.name || "";
-  $("trxLabel").textContent = m.trx;
-  $("sndLabel").textContent = m.sndL;
-  $("snd").placeholder = m.ph;
+  $("payName").textContent = m.holder ? t("p_name") + ": " + m.holder : (m.name || "");
+  $("trxLabel").textContent = t(m.trx);
+  $("sndLabel").textContent = t(m.sndL);
+  $("snd").placeholder = m.ph || "";
   $("trxBox").style.display = myr ? "none" : "block";
   $("myrNote").style.display = myr ? "block" : "none";
   $("trx").required = !myr;
   $("shot").required = myr;
-  $("shotLabel").innerHTML = myr
-    ? "পেমেন্টের স্ক্রিনশট <small>(আবশ্যক, সর্বোচ্চ ৩ MB)</small>"
-    : "পেমেন্টের স্ক্রিনশট <small>(ঐচ্ছিক, সর্বোচ্চ ৩ MB)</small>";
+  const sl = $("shotLabel"); sl.textContent = t("d_shot") + " ";
+  const sm = document.createElement("small"); sm.textContent = t(myr ? "d_shot_req" : "d_shot_opt"); sl.appendChild(sm);
   if (m.qr) { if ($("qrImg").getAttribute("src") !== m.qr) $("qrImg").src = m.qr; $("qrWrap").style.display = "block"; }
   else { $("qrWrap").style.display = "none"; }
-  [...$("plan").options].forEach(o => {
-    const pl = plans.find(x => x.id === o.value);
-    o.textContent = pl.name + " - " + (myr ? "RM " + pl.price_myr + "/মাস" : pl.price_bdt + " টাকা/মাস");
+}
+function renderPayments(){
+  const box = $("plist"); box.textContent = "";
+  payRows.forEach(p => {
+    const d = document.createElement("div"); d.className = "row";
+    const amt = p.currency === "MYR" ? "RM " + Number(p.amount_myr) : t("d_bdt", { n: p.amount_bdt });
+    const showTrx = !String(p.trx_id).startsWith("SS");
+    d.textContent = mname(p.method) + (showTrx ? " · " + p.trx_id : "") + " · " + amt + " · ";
+    const s = document.createElement("span"); s.className = "tag " + p.status; s.textContent = t("d_st_" + p.status);
+    d.appendChild(s); box.appendChild(d);
   });
 }
 async function loadPayments(){
   if (!bizId) return;
   const { data } = await sb.from("pending_payments").select("*").eq("business_id", bizId).order("created_at", { ascending: false });
-  const box = $("plist"); box.textContent = "";
-  (data || []).forEach(p => {
-    const d = document.createElement("div"); d.className = "row";
-    const label = {pending:"যাচাই চলছে", verified:"নিশ্চিত", rejected:"বাতিল"}[p.status] || p.status;
-    const amt = p.currency === "MYR" ? "RM " + p.amount_myr : p.amount_bdt + " টাকা";
-    const showTrx = !String(p.trx_id).startsWith("SS");
-    d.textContent = mname(p.method) + (showTrx ? " · " + p.trx_id : "") + " · " + amt + " · ";
-    const t = document.createElement("span"); t.className = "tag " + p.status; t.textContent = label;
-    d.appendChild(t); box.appendChild(d);
-  });
+  payRows = data || []; renderPayments();
 }
 async function loadSub(){
   if (!bizId) return;
-  const { data } = await sb.from("subscriptions").select("*").eq("business_id", bizId).eq("status","active").order("created_at",{ascending:false}).limit(1);
-  const s = data && data[0];
-  $("subStatus").textContent = s ? "আপনার প্যাকেজ চালু আছে: " + s.plan_id : "এখনো কোনো প্যাকেজ চালু নেই।";
+  const { data } = await sb.from("subscriptions").select("*").eq("business_id", bizId).eq("status", "active").order("created_at", { ascending: false }).limit(1);
+  subPlan = (data && data[0]) ? data[0].plan_id : null; renderSub();
 }
+function renderAll(){
+  $("homeL").textContent = tx("home");
+  renderHello(); renderSub();
+  buildMethods(); renderPlans(); showPayForm(); updateAmt(); renderPayments();
+  $("msg").textContent = ""; $("pmsg").textContent = "";
+}
+window.onLangChange = renderAll;
+
 async function init(){
   const { data } = await sb.auth.getSession();
   if (!data.session) { location.href = "/auth.html"; return; }
   user = data.session.user;
-  $("hello").textContent = "স্বাগতম, " + user.email;
-  buildMethods();
   const pr = await sb.from("plans").select("*").order("price_bdt");
   plans = pr.data || [];
-  plans.forEach(p => { const o = document.createElement("option"); o.value = p.id; $("plan").appendChild(o); });
-  const q = new URLSearchParams(location.search).get("plan");
-  if (q && plans.some(p => p.id === q)) $("plan").value = q;
-  updateAmt();
+  let want = null;
+  try { want = localStorage.getItem("kb_plan"); localStorage.removeItem("kb_plan"); } catch (e) {}
+  const q = new URLSearchParams(location.search).get("plan") || want;
+  if (q && plans.some(p => p.id === q)) selPlan = q;
   const { data: rows } = await sb.from("businesses").select("*").eq("owner_id", user.id).limit(1);
   if (rows && rows.length) {
     const b = rows[0]; bizId = b.id;
     $("name").value = b.name || ""; $("desc").value = b.description || ""; $("faq").value = b.faq || "";
   }
-  showPayForm(); loadPayments(); loadSub();
+  renderAll(); loadPayments(); loadSub();
 }
-$("plan").onchange = updateAmt;
 $("method").onchange = updateAmt;
 
 $("f").onsubmit = async (e) => {
   e.preventDefault();
-  const msg = $("msg"); msg.className = "msg"; msg.textContent = "সংরক্ষণ হচ্ছে...";
+  const msg = $("msg"); msg.className = "msg"; msg.textContent = t("d_saving");
   const payload = { name: $("name").value.trim(), description: $("desc").value.trim(), faq: $("faq").value.trim(), owner_id: user.id };
   const q = bizId ? sb.from("businesses").update(payload).eq("id", bizId) : sb.from("businesses").insert(payload).select().single();
   const { data, error } = await q;
-  if (error) { msg.className = "msg err"; msg.textContent = "সমস্যা: " + error.message; return; }
+  if (error) { msg.className = "msg err"; msg.textContent = t("err") + error.message; return; }
   if (!bizId && data) { bizId = data.id; showPayForm(); }
-  msg.className = "msg ok"; msg.textContent = "সংরক্ষণ হয়েছে ✓";
+  msg.className = "msg ok"; msg.textContent = t("d_saved");
 };
 
 $("pf").onsubmit = async (e) => {
   e.preventDefault();
-  const pm = $("pmsg"); pm.className = "msg"; pm.textContent = "জমা হচ্ছে...";
-  const p = plans.find(x => x.id === $("plan").value);
+  const pm = $("pmsg"); pm.className = "msg"; pm.textContent = t("d_submitting");
+  const p = planObj();
+  if (!p) { pm.className = "msg err"; pm.textContent = tx("pick_first"); return; }
   const method = $("method").value, m = cur();
   const myr = m.cur === "MYR";
   const file = $("shot").files[0];
   const snd = $("snd").value.trim();
   let trx;
   if (myr) {
-    if (snd.length < 3) { pm.className = "msg err"; pm.textContent = "আপনার ফোন নম্বর বা নাম লিখুন।"; return; }
-    if (!file) { pm.className = "msg err"; pm.textContent = "পেমেন্টের স্ক্রিনশট দিন।"; return; }
+    if (snd.length < 3) { pm.className = "msg err"; pm.textContent = t("e_myr_snd"); return; }
+    if (!file) { pm.className = "msg err"; pm.textContent = t("e_shot_need"); return; }
     trx = autoRef();
   } else {
     trx = $("trx").value.trim().toUpperCase();
-    if (!/^[A-Z0-9]{8,12}$/.test(trx)) { pm.className = "msg err"; pm.textContent = "লেনদেন নম্বর ঠিক নয়। মেসেজ বা অ্যাপ থেকে দেখে আবার লিখুন।"; return; }
-    if (!/^01[0-9]{9}$/.test(snd)) { pm.className = "msg err"; pm.textContent = "নম্বর ১১ সংখ্যার হতে হবে (01 দিয়ে শুরু)।"; return; }
+    if (!/^[A-Z0-9]{8,12}$/.test(trx)) { pm.className = "msg err"; pm.textContent = t("e_trx"); return; }
+    if (!/^01[0-9]{9}$/.test(snd)) { pm.className = "msg err"; pm.textContent = t("e_bd_num"); return; }
   }
-  if (file && file.size > 3 * 1024 * 1024) { pm.className = "msg err"; pm.textContent = "স্ক্রিনশট ৩ MB-এর বেশি। ছোট ছবি দিন।"; return; }
+  if (file && file.size > 3 * 1024 * 1024) { pm.className = "msg err"; pm.textContent = t("e_shot_big"); return; }
   $("pgo").disabled = true;
   let proof = null;
   if (file) {
     const ext = (file.type.split("/")[1] || "jpg").replace("jpeg", "jpg");
     proof = user.id + "/" + method + "-" + trx + "." + ext;
     const up = await sb.storage.from("payment-proofs").upload(proof, file, { upsert: false });
-    if (up.error) { $("pgo").disabled = false; pm.className = "msg err"; pm.textContent = "স্ক্রিনশট দেওয়া যায়নি: " + up.error.message; return; }
+    if (up.error) { $("pgo").disabled = false; pm.className = "msg err"; pm.textContent = t("e_shot_up") + up.error.message; return; }
   }
   const row = { business_id: bizId, plan_id: p.id, method: method, trx_id: trx, sender_number: snd, proof_path: proof, currency: m.cur };
   if (myr) row.amount_myr = p.price_myr; else row.amount_bdt = p.price_bdt;
@@ -225,10 +290,10 @@ $("pf").onsubmit = async (e) => {
   $("pgo").disabled = false;
   if (error) {
     pm.className = "msg err";
-    pm.textContent = error.message.includes("duplicate") ? "এই লেনদেন নম্বর আগেই জমা দেওয়া হয়েছে।" : "সমস্যা: " + error.message;
+    pm.textContent = error.message.includes("duplicate") ? t("e_dup") : t("err") + error.message;
     return;
   }
-  pm.className = "msg ok"; pm.textContent = "জমা হয়েছে ✓ আমরা যাচাই করে প্যাকেজ চালু করব।";
+  pm.className = "msg ok"; pm.textContent = t("d_done");
   $("trx").value = ""; $("snd").value = ""; $("shot").value = ""; loadPayments();
 };
 $("out").onclick = async () => { await sb.auth.signOut(); location.href = "/auth.html"; };
