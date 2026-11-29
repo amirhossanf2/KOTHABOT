@@ -21,7 +21,7 @@
   .err{color:#b91c1c}.ok{color:#15803d}
   .soon{background:#fefce8;border:1px solid #fde68a;padding:12px;border-radius:8px;font-size:14px}
   .pay{background:#fdf2f8;border:1px solid #fbcfe8;padding:14px;border-radius:10px;margin:12px 0}
-  .pay .num{font-size:24px;font-weight:700;color:#be185d;letter-spacing:1px}
+  .pay .num{font-size:24px;font-weight:700;color:#be185d;letter-spacing:1px;word-break:break-all}
   .row{border-top:1px solid #e2e8f0;padding:10px 0;font-size:14px}
   .tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:#e2e8f0}
   .tag.verified{background:#bbf7d0}.tag.rejected{background:#fecaca}
@@ -54,19 +54,17 @@
     <label for="plan">প্যাকেজ বেছে নিন</label>
     <select id="plan"></select>
     <label for="method">কোন মাধ্যমে পাঠাবেন</label>
-    <select id="method">
-      <option value="bkash">বিকাশ</option>
-      <option value="nagad">নগদ</option>
-    </select>
+    <select id="method"></select>
     <div class="pay">
       <div id="payHow"></div>
-      <div class="num">01708934001</div>
+      <div class="num" id="payNum"></div>
+      <div id="payName" style="margin-top:4px"></div>
       <div id="amt" style="margin-top:6px"></div>
     </div>
-    <label for="trx">TrxID (লেনদেন আইডি)</label>
-    <input id="trx" required autocomplete="off" placeholder="যেমন: ABC1D2E3F4">
-    <label for="snd">যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
-    <input id="snd" required inputmode="numeric" placeholder="01XXXXXXXXX">
+    <label for="trx" id="trxLabel">TrxID</label>
+    <input id="trx" required autocomplete="off">
+    <label for="snd" id="sndLabel"></label>
+    <input id="snd" required>
     <label for="shot">পেমেন্টের স্ক্রিনশট <small>(ঐচ্ছিক, সর্বোচ্চ ৩ MB)</small></label>
     <input id="shot" type="file" accept="image/png,image/jpeg,image/webp">
     <button class="go" id="pgo" type="submit">পেমেন্ট জমা দিন</button>
@@ -80,6 +78,7 @@
   <div class="soon">WhatsApp ও Messenger সংযোগ শীঘ্রই আসছে।</div>
 </div>
 
+<script src="/payments-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const sb = supabase.createClient(
@@ -87,17 +86,38 @@ const sb = supabase.createClient(
   "sb_publishable_Z1cOeHPlK-8jF1X0V_o1hA_RXPcwnce"
 );
 const $ = id => document.getElementById(id);
+const METHODS = window.PAY_METHODS || {};
 let user = null, bizId = null, plans = [];
-const MNAME = { bkash: "বিকাশ", nagad: "নগদ", rocket: "রকেট" };
+function cur(){ return METHODS[$("method").value]; }
+function mname(k){ return METHODS[k] ? METHODS[k].label : k; }
 
+function buildMethods(){
+  const groups = {};
+  Object.keys(METHODS).forEach(k => {
+    const g = METHODS[k].group;
+    if (!groups[g]) { groups[g] = document.createElement("optgroup"); groups[g].label = g; $("method").appendChild(groups[g]); }
+    const o = document.createElement("option"); o.value = k; o.textContent = METHODS[k].label; groups[g].appendChild(o);
+  });
+}
 function showPayForm(){
   $("needBiz").style.display = bizId ? "none" : "block";
   $("pf").style.display = bizId ? "block" : "none";
 }
 function updateAmt(){
-  const p = plans.find(x => x.id === $("plan").value);
-  $("amt").textContent = p ? "টাকার পরিমাণ: " + p.price_bdt + " টাকা" : "";
-  $("payHow").textContent = MNAME[$("method").value] + " থেকে Send Money করে এই নম্বরে টাকা পাঠান:";
+  const m = cur(), p = plans.find(x => x.id === $("plan").value);
+  if (!m) return;
+  const price = p ? (m.cur === "MYR" ? p.price_myr : p.price_bdt) : null;
+  $("amt").textContent = price != null ? "টাকার পরিমাণ: " + (m.cur === "MYR" ? "RM " + price : price + " টাকা") : "";
+  $("payHow").textContent = m.how;
+  $("payNum").textContent = m.num;
+  $("payName").textContent = m.name || "";
+  $("trxLabel").textContent = m.trx;
+  $("sndLabel").textContent = m.sndL;
+  $("snd").placeholder = m.ph;
+  [...$("plan").options].forEach(o => {
+    const pl = plans.find(x => x.id === o.value);
+    o.textContent = pl.name + " - " + (m.cur === "MYR" ? "RM " + pl.price_myr + "/মাস" : pl.price_bdt + " টাকা/মাস");
+  });
 }
 async function loadPayments(){
   if (!bizId) return;
@@ -106,7 +126,8 @@ async function loadPayments(){
   (data || []).forEach(p => {
     const d = document.createElement("div"); d.className = "row";
     const label = {pending:"যাচাই চলছে", verified:"নিশ্চিত", rejected:"বাতিল"}[p.status] || p.status;
-    d.textContent = (MNAME[p.method] || p.method) + " · " + p.trx_id + " · " + p.amount_bdt + " টাকা · ";
+    const amt = p.currency === "MYR" ? "RM " + p.amount_myr : p.amount_bdt + " টাকা";
+    d.textContent = mname(p.method) + " · " + p.trx_id + " · " + amt + " · ";
     const t = document.createElement("span"); t.className = "tag " + p.status; t.textContent = label;
     d.appendChild(t); box.appendChild(d);
   });
@@ -122,9 +143,10 @@ async function init(){
   if (!data.session) { location.href = "/auth.html"; return; }
   user = data.session.user;
   $("hello").textContent = "স্বাগতম, " + user.email;
+  buildMethods();
   const pr = await sb.from("plans").select("*").order("price_bdt");
   plans = pr.data || [];
-  plans.forEach(p => { const o = document.createElement("option"); o.value = p.id; o.textContent = p.name + " - " + p.price_bdt + " টাকা/মাস"; $("plan").appendChild(o); });
+  plans.forEach(p => { const o = document.createElement("option"); o.value = p.id; $("plan").appendChild(o); });
   const q = new URLSearchParams(location.search).get("plan");
   if (q && plans.some(p => p.id === q)) $("plan").value = q;
   updateAmt();
@@ -153,11 +175,13 @@ $("pf").onsubmit = async (e) => {
   e.preventDefault();
   const pm = $("pmsg"); pm.className = "msg"; pm.textContent = "জমা হচ্ছে...";
   const p = plans.find(x => x.id === $("plan").value);
-  const method = $("method").value;
+  const method = $("method").value, m = cur();
   const trx = $("trx").value.trim().toUpperCase();
   const snd = $("snd").value.trim();
-  if (!/^[A-Z0-9]{8,12}$/.test(trx)) { pm.className = "msg err"; pm.textContent = "TrxID ঠিক নয়। মেসেজ থেকে দেখে আবার লিখুন।"; return; }
-  if (!/^01[0-9]{9}$/.test(snd)) { pm.className = "msg err"; pm.textContent = "নম্বর ১১ সংখ্যার হতে হবে (01 দিয়ে শুরু)।"; return; }
+  const trxOk = m.cur === "MYR" ? /^[A-Z0-9]{6,40}$/.test(trx) : /^[A-Z0-9]{8,12}$/.test(trx);
+  if (!trxOk) { pm.className = "msg err"; pm.textContent = "লেনদেন নম্বর ঠিক নয়। মেসেজ বা অ্যাপ থেকে দেখে আবার লিখুন।"; return; }
+  if (m.cur === "BDT" && !/^01[0-9]{9}$/.test(snd)) { pm.className = "msg err"; pm.textContent = "নম্বর ১১ সংখ্যার হতে হবে (01 দিয়ে শুরু)।"; return; }
+  if (m.cur === "MYR" && snd.length < 3) { pm.className = "msg err"; pm.textContent = "আপনার ফোন নম্বর বা নাম লিখুন।"; return; }
   const file = $("shot").files[0];
   if (file && file.size > 3 * 1024 * 1024) { pm.className = "msg err"; pm.textContent = "স্ক্রিনশট ৩ MB-এর বেশি। ছোট ছবি দিন।"; return; }
   $("pgo").disabled = true;
@@ -168,13 +192,13 @@ $("pf").onsubmit = async (e) => {
     const up = await sb.storage.from("payment-proofs").upload(proof, file, { upsert: false });
     if (up.error) { $("pgo").disabled = false; pm.className = "msg err"; pm.textContent = "স্ক্রিনশট দেওয়া যায়নি: " + up.error.message; return; }
   }
-  const { error } = await sb.from("pending_payments").insert({
-    business_id: bizId, plan_id: p.id, method: method, trx_id: trx, sender_number: snd, amount_bdt: p.price_bdt, proof_path: proof
-  });
+  const row = { business_id: bizId, plan_id: p.id, method: method, trx_id: trx, sender_number: snd, proof_path: proof, currency: m.cur };
+  if (m.cur === "MYR") row.amount_myr = p.price_myr; else row.amount_bdt = p.price_bdt;
+  const { error } = await sb.from("pending_payments").insert(row);
   $("pgo").disabled = false;
   if (error) {
     pm.className = "msg err";
-    pm.textContent = error.message.includes("duplicate") ? "এই TrxID আগেই জমা দেওয়া হয়েছে।" : "সমস্যা: " + error.message;
+    pm.textContent = error.message.includes("duplicate") ? "এই লেনদেন নম্বর আগেই জমা দেওয়া হয়েছে।" : "সমস্যা: " + error.message;
     return;
   }
   pm.className = "msg ok"; pm.textContent = "জমা হয়েছে ✓ আমরা যাচাই করে প্যাকেজ চালু করব।";
