@@ -278,7 +278,7 @@
     wrap.id = "langSwitch";
     wrap.style.cssText = "display:inline-flex;align-items:center;gap:4px;font-family:system-ui,sans-serif";
     var globe = document.createElement("span");
-    globe.textContent = "\uD83C\uDF10";
+    globe.textContent = "🌐";
     globe.style.cssText = "font-size:16px;line-height:1";
     var sel = document.createElement("select");
     sel.id = "langSel";
