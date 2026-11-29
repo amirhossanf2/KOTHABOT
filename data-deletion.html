@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Deletion – Kothabot</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:#f4f7f6;color:#1f2937;line-height:1.7}
+header{background:linear-gradient(135deg,#052e24,#0f766e);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header a.logo{color:#fff;text-decoration:none;font-weight:800;font-size:22px}
+header a.logo span{color:#5eead4}
+.lg button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 12px;margin-left:6px;font-size:14px;cursor:pointer}
+.lg button.on{background:#5eead4;color:#052e24;font-weight:700}
+main{max-width:780px;margin:22px auto;padding:0 16px 40px}
+.card{background:#fff;border-radius:14px;border-top:6px solid #f59e0b;padding:22px 20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+h1{margin:0 0 4px;font-size:26px;color:#0f766e}
+.upd{color:#6b7280;font-size:14px;margin-bottom:14px}
+h2{font-size:18px;margin:22px 0 4px;color:#115e59}
+p{margin:4px 0}
+.mail{display:inline-block;margin-top:6px;background:#14b8a6;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}
+a{color:#0f766e}
+footer{text-align:center;color:#6b7280;font-size:13px;padding:18px}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/">Kotha<span>bot</span></a>
+  <div class="lg">
+    <button id="b-bn" onclick="setL('bn')">বাংলা</button>
+    <button id="b-en" onclick="setL('en')">English</button>
+    <button id="b-ms" onclick="setL('ms')">Melayu</button>
+  </div>
+</header>
+<main>
+  <div class="card" id="doc"></div>
+</main>
+<footer>© Kothabot · kothabot.com · <a href="/privacy.html" id="pl">Privacy Policy</a> · <a href="/terms.html" id="tl">Terms</a></footer>
+
+<script>
+var EMAIL = "support@kothabot.com";
+var D = {
+bn:{
+ title:"তথ্য মোছার নিয়ম", upd:"সর্বশেষ আপডেট: ২৯ নভেম্বর ২০২৬",
+ intro:"আপনি চাইলে কথাবটে থাকা আপনার তথ্য যেকোনো সময় মুছে ফেলার অনুরোধ করতে পারেন। এই পাতায় সেই নিয়ম বলা আছে।",
+ btn:"মোছার অনুরোধ পাঠান",
+ subj:"Data deletion request",
+ s:[
+ ["কীভাবে অনুরোধ করবেন","১. নিচের বোতাম চেপে বা সরাসরি আমাদের ইমেইলে লিখুন। ২. যে ইমেইল দিয়ে কথাবটে অ্যাকাউন্ট খুলেছেন সেই ইমেইল থেকে পাঠান (না পারলে অ্যাকাউন্টের ইমেইলটি লিখে দিন)। ৩. বিষয়ে লিখুন: Data deletion request। ৪. চাইলে কোন তথ্য মুছতে চান তা লিখুন, না লিখলে সব তথ্য মোছা হবে।"],
+ ["আমরা কী মুছে দিই","আপনার অ্যাকাউন্ট ও লগইন, ব্যবসার তথ্য, সংযুক্ত WhatsApp/Messenger-এর তথ্য ও অ্যাক্সেস টোকেন, এবং আপনার গ্রাহকদের মেসেজ ও নাম/নম্বর যা কথাবটে সংরক্ষিত আছে।"],
+ ["যা কিছু সময় রাখতে হতে পারে","পেমেন্টের হিসাব ও লেনদেনের রেকর্ড আইন বা হিসাবের প্রয়োজনে নির্দিষ্ট সময় রাখা লাগতে পারে। এই তথ্য কেবল ওই কাজেই ব্যবহার হয় এবং সময় শেষে মুছে ফেলা হয়।"],
+ ["কত সময় লাগে","আমরা অনুরোধ পাওয়ার পর সর্বোচ্চ ৩০ দিনের মধ্যে তথ্য মুছে দিই এবং ইমেইলে নিশ্চিত করি।"],
+ ["আপনি যদি কোনো ব্যবসার গ্রাহক হন","আপনি যদি কথাবট-ব্যবহারকারী কোনো ব্যবসার Facebook Page বা WhatsApp-এ মেসেজ পাঠিয়ে থাকেন, তাহলে ওই ব্যবসাকে অথবা সরাসরি আমাদের ইমেইল করে আপনার মেসেজ ও তথ্য মুছতে বলতে পারেন। কোন ব্যবসা বা Page-এর সাথে কথা হয়েছিল, তা জানাবেন।"],
+ ["Facebook দিয়ে লগইন করে থাকলে","Facebook-এ Settings → Apps and Websites থেকে কথাবটের অ্যাক্সেস সরিয়ে দিতে পারেন। এরপর আমাদের ইমেইল করে তথ্য মোছার অনুরোধ জানান।"]
+ ]},
+en:{
+ title:"Data Deletion", upd:"Last updated: 29 November 2026",
+ intro:"You can ask us at any time to delete the data we hold about you in Kothabot. This page explains how.",
+ btn:"Send a deletion request",
+ subj:"Data deletion request",
+ s:[
+ ["How to make a request","1. Use the button below or email us directly. 2. Send it from the email you used to create your Kothabot account (or tell us that email address). 3. Use the subject: Data deletion request. 4. Optionally say which data you want deleted; if you say nothing, we delete all of it."],
+ ["What we delete","Your account and login, your business information, connected WhatsApp/Messenger details and access tokens, and your customers' messages and names/numbers stored in Kothabot."],
+ ["What we may need to keep for a while","Payment and transaction records may have to be kept for a set period for legal or accounting reasons. This data is used only for that purpose and is deleted afterwards."],
+ ["How long it takes","We delete your data within 30 days of receiving the request and confirm by email."],
+ ["If you are a customer of a business","If you messaged the Facebook Page or WhatsApp number of a business that uses Kothabot, you can ask that business, or email us directly, to delete your messages and data. Please tell us which business or Page you contacted."],
+ ["If you logged in with Facebook","You can remove Kothabot's access in Facebook under Settings → Apps and Websites. Then email us to request deletion of your data."]
+ ]},
+ms:{
+ title:"Pemadaman Data", upd:"Kemas kini terakhir: 29 November 2026",
+ intro:"Anda boleh meminta kami memadam data anda dalam Kothabot pada bila-bila masa. Halaman ini menerangkan caranya.",
+ btn:"Hantar permintaan pemadaman",
+ subj:"Data deletion request",
+ s:[
+ ["Cara membuat permintaan","1. Tekan butang di bawah atau e-mel kami terus. 2. Hantar daripada e-mel yang anda gunakan untuk membuka akaun Kothabot (atau nyatakan alamat e-mel itu). 3. Gunakan subjek: Data deletion request. 4. Anda boleh nyatakan data yang ingin dipadam; jika tidak, kami padam semuanya."],
+ ["Apa yang kami padam","Akaun dan log masuk anda, maklumat perniagaan, butiran WhatsApp/Messenger yang disambungkan beserta token akses, dan mesej serta nama/nombor pelanggan anda yang disimpan dalam Kothabot."],
+ ["Apa yang mungkin perlu disimpan seketika","Rekod pembayaran dan transaksi mungkin perlu disimpan untuk tempoh tertentu atas sebab undang-undang atau perakaunan. Data ini hanya digunakan untuk tujuan itu dan dipadam selepasnya."],
+ ["Berapa lama","Kami memadam data anda dalam masa 30 hari selepas menerima permintaan dan mengesahkannya melalui e-mel."],
+ ["Jika anda pelanggan sesebuah perniagaan","Jika anda pernah menghantar mesej kepada Page Facebook atau nombor WhatsApp perniagaan yang menggunakan Kothabot, anda boleh meminta perniagaan itu, atau e-mel kami terus, untuk memadam mesej dan data anda. Sila nyatakan perniagaan atau Page yang anda hubungi."],
+ ["Jika anda log masuk dengan Facebook","Anda boleh membuang akses Kothabot di Facebook melalui Settings → Apps and Websites. Kemudian e-mel kami untuk meminta pemadaman data anda."]
+ ]}
+};
+var PL={bn:"প্রাইভেসি পলিসি",en:"Privacy Policy",ms:"Dasar Privasi"};
+var TL={bn:"সেবার শর্ত",en:"Terms",ms:"Terma"};
+function getL(){var l="";try{l=localStorage.getItem("kb_lang")||""}catch(e){}
+ if(D[l])return l;
+ var n=(navigator.language||"en").toLowerCase();
+ if(n.indexOf("bn")==0)return"bn"; if(n.indexOf("ms")==0||n.indexOf("id")==0)return"ms"; return"en";}
+function setL(l){try{localStorage.setItem("kb_lang",l)}catch(e){} draw(l);}
+function draw(l){
+ var d=D[l],h='<h1>'+d.title+'</h1><div class="upd">'+d.upd+'</div><p>'+d.intro+'</p>';
+ for(var i=0;i<d.s.length;i++){h+='<h2>'+d.s[i][0]+'</h2><p>'+d.s[i][1]+'</p>';}
+ h+='<h2>'+EMAIL+'</h2><p><a class="mail" href="mailto:'+EMAIL+'?subject='+encodeURIComponent(d.subj)+'">'+d.btn+'</a></p>';
+ document.getElementById("doc").innerHTML=h;
+ document.getElementById("pl").textContent=PL[l];
+ document.getElementById("tl").textContent=TL[l];
+ document.documentElement.lang=l;
+ ["bn","en","ms"].forEach(function(x){document.getElementById("b-"+x).className=(x==l?"on":"")});
+ document.title=d.title+" – Kothabot";
+}
+draw(getL());
+</script>
+</body>
+</html>
