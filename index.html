@@ -2,62 +2,72 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kothabot - আপনার ব্যবসার এআই সহকারী</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;color:#1f2937;line-height:1.6}
-header{background:#0f766e;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
-header h1{font-size:22px}
-.btn{background:#f59e0b;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block}
-.hero{background:#ecfdf5;text-align:center;padding:60px 20px}
-.hero h2{font-size:30px;margin-bottom:14px}
-.hero p{max-width:600px;margin:0 auto 24px;font-size:18px}
-section{padding:50px 20px;max-width:1000px;margin:auto}
-section h3{text-align:center;font-size:26px;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{border:1px solid #d1d5db;border-radius:12px;padding:24px;text-align:center}
-.card h4{font-size:20px;margin-bottom:10px}
-.price{font-size:28px;font-weight:bold;color:#0f766e;margin:10px 0}
-footer{background:#111827;color:#d1d5db;text-align:center;padding:24px 20px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;color:#134e4a;background:#fff;line-height:1.6}
+  header{background:#0f766e;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+  header b{font-size:22px}
+  header a{color:#fff;text-decoration:none;border:1px solid #fff;padding:6px 14px;border-radius:8px;font-size:15px}
+  .hero{background:#f0fdfa;text-align:center;padding:50px 20px}
+  .hero h1{font-size:30px;margin:0 0 12px;color:#0f766e}
+  .hero p{max-width:560px;margin:0 auto 22px;font-size:18px}
+  .btn{display:inline-block;background:#0f766e;color:#fff;text-decoration:none;padding:13px 26px;border-radius:10px;font-size:17px}
+  section{max-width:980px;margin:0 auto;padding:40px 20px}
+  h2{text-align:center;color:#0f766e;margin-top:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+  .card{background:#f0fdfa;border-radius:12px;padding:20px}
+  .card h3{margin:0 0 8px;color:#0f766e}
+  .price{border:2px solid #99f6e4;background:#fff;text-align:center}
+  .price.best{border-color:#0f766e}
+  .price .tk{font-size:32px;font-weight:700;color:#0f766e}
+  .price ul{list-style:none;padding:0;margin:12px 0 18px}
+  .note{max-width:720px;margin:20px auto 0;background:#fefce8;border:1px solid #fde68a;border-radius:10px;padding:14px;font-size:14px}
+  footer{background:#134e4a;color:#fff;text-align:center;padding:22px 20px;font-size:14px}
 </style>
 </head>
 <body>
-
-<header>
-<h1>Kothabot</h1>
-<a class="btn" href="#pricing">শুরু করুন</a>
-</header>
+<header><b>Kothabot</b><a href="/auth.html">লগইন</a></header>
 
 <div class="hero">
-<h2>আপনি ব্যস্ত থাকলেও, কাস্টমার পাবে ঝটপট উত্তর</h2>
-<p>Kothabot আপনার হোয়াটসঅ্যাপ ও মেসেঞ্জারে চব্বিশ ঘণ্টা কাস্টমারের মেসেজের উত্তর দেয়, নিজে থেকেই।</p>
-<a class="btn" href="#pricing">প্যাকেজ দেখুন</a>
+  <h1>আপনার ব্যবসার হয়ে এআই উত্তর দেবে, ২৪ ঘণ্টা</h1>
+  <p>WhatsApp ও Facebook Messenger-এ গ্রাহকের প্রশ্নের উত্তর নিজে নিজেই দেবে Kothabot। আপনি শুধু ব্যবসার তথ্য দিন।</p>
+  <a class="btn" href="/auth.html">শুরু করুন</a>
 </div>
 
 <section>
-<h3>কীভাবে কাজ করে</h3>
-<div class="grid">
-<div class="card"><h4>১. অ্যাকাউন্ট খুলুন</h4><p>ইমেইল দিয়ে সাইন আপ করুন।</p></div>
-<div class="card"><h4>২. ব্যবসার তথ্য দিন</h4><p>পণ্য, দাম ও সাধারণ প্রশ্নের উত্তর লিখুন।</p></div>
-<div class="card"><h4>৩. হোয়াটসঅ্যাপ যুক্ত করুন</h4><p>একটি বাটনে আপনার নম্বর কানেক্ট করুন।</p></div>
-<div class="card"><h4>৪. বাকিটা আমাদের</h4><p>কাস্টমার মেসেজ করলেই এআই উত্তর দেবে।</p></div>
-</div>
+  <h2>কীভাবে কাজ করে</h2>
+  <div class="grid">
+    <div class="card"><h3>১. অ্যাকাউন্ট খুলুন</h3>ইমেইল দিয়ে সহজে সাইন আপ করুন।</div>
+    <div class="card"><h3>২. ব্যবসার তথ্য দিন</h3>পণ্য, দাম, ঠিকানা ও সাধারণ প্রশ্নের উত্তর লিখুন।</div>
+    <div class="card"><h3>৩. চ্যানেল যুক্ত করুন</h3>আপনার WhatsApp ও Messenger সংযোগ করুন।</div>
+    <div class="card"><h3>৪. এআই উত্তর দেবে</h3>গ্রাহকের মেসেজে আপনার তথ্য থেকে সঙ্গে সঙ্গে উত্তর যাবে।</div>
+  </div>
 </section>
 
-<section id="pricing">
-<h3>আমাদের প্যাকেজ</h3>
-<div class="grid">
-<div class="card"><h4>বেসিক</h4><div class="price">৫০০ টাকা/মাস</div><p>একটি চ্যানেল<br>মাসে ৫০০ মেসেজ</p><br><a class="btn" href="#">নিন</a></div>
-<div class="card"><h4>স্ট্যান্ডার্ড</h4><div class="price">১,০০০ টাকা/মাস</div><p>দুটি চ্যানেল<br>মাসে ২,০০০ মেসেজ</p><br><a class="btn" href="#">নিন</a></div>
-<div class="card"><h4>প্রো</h4><div class="price">২,০০০ টাকা/মাস</div><p>সব চ্যানেল<br>মাসে ১০,০০০ মেসেজ</p><br><a class="btn" href="#">নিন</a></div>
-</div>
+<section>
+  <h2>প্যাকেজ</h2>
+  <div class="grid">
+    <div class="card price">
+      <h3>Basic</h3><div class="tk">৫০০ ৳<small>/মাস</small></div>
+      <ul><li>১টি চ্যানেল</li><li>মাসে ৫০০ মেসেজ</li></ul>
+      <a class="btn" href="/auth.html">নিন</a>
+    </div>
+    <div class="card price">
+      <h3>Standard</h3><div class="tk">১,০০০ ৳<small>/মাস</small></div>
+      <ul><li>২টি চ্যানেল</li><li>মাসে ২,০০০ মেসেজ</li></ul>
+      <a class="btn" href="/auth.html">নিন</a>
+    </div>
+    <div class="card price best">
+      <h3>Pro</h3><div class="tk">২,০৯৯ ৳<small>/মাস</small></div>
+      <ul><li>সব চ্যানেল</li><li>মাসে ১০,০০০ মেসেজ</li></ul>
+      <a class="btn" href="/auth.html">নিন</a>
+    </div>
+  </div>
+  <div class="note">দ্রষ্টব্য: WhatsApp-এর মেসেজ ফি Meta নেয়, যা আমাদের প্যাকেজের দামের বাইরে। এই ফি আপনার নিজের কার্ড থেকে সরাসরি Meta-কে দিতে হবে। প্রতি WhatsApp নম্বরে মাসে প্রথম ১,০০০ উত্তর Meta-র নিয়মে বিনামূল্যে থাকে, এর বেশি হলে সামান্য ফি লাগে।</div>
 </section>
 
-<footer>
-<p>© 2026 Kothabot. সর্বস্বত্ব সংরক্ষিত।</p>
-<p>যোগাযোগ: kothabot.com</p>
-</footer>
-
+<footer>© 2026 Kothabot · kothabot.com</footer>
 </body>
 </html>
