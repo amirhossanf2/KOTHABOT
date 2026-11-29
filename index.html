@@ -10,6 +10,7 @@
   header{background:#0f766e;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
   header b{font-size:22px}
   header a{color:#fff;text-decoration:none;border:1px solid #fff;padding:7px 14px;border-radius:8px}
+  header .hr{display:flex;gap:8px;align-items:center}
   .hero{text-align:center;padding:48px 20px 36px;max-width:720px;margin:0 auto}
   .hero h1{font-size:28px;margin:0 0 12px}
   .hero p{font-size:17px;margin:0 0 24px;color:#115e59}
@@ -33,7 +34,7 @@
 </style>
 </head>
 <body data-title="h_title">
-<header><b>Kothabot</b><a href="/auth.html" data-i18n="h_login">লগইন</a></header>
+<header><b>Kothabot</b><div class="hr"><span id="langSlot"></span><a id="navBtn" href="/auth.html" data-i18n="h_login">লগইন</a></div></header>
 
 <div class="hero">
   <h1 data-i18n="h_hero1">আপনার ব্যবসার হয়ে AI উত্তর দেবে, দিনরাত ২৪ ঘণ্টা</h1>
@@ -58,20 +59,20 @@
       <h3>Basic</h3>
       <div class="price">৳500 <small>· RM 19 <span data-i18n="h_month">/ মাস</span></small></div>
       <ul><li data-i18n="h_ch1">১টি চ্যানেল</li><li data-i18n="h_m500">৫০০ মেসেজ</li></ul>
-      <a class="btn" href="/auth.html" data-i18n="h_buy">নিন</a>
+      <a class="btn" href="/auth.html" data-plan="basic" data-i18n="h_buy">নিন</a>
     </div>
     <div class="card plan">
       <h3>Standard</h3>
       <div class="price">৳1,000 <small>· RM 39 <span data-i18n="h_month">/ মাস</span></small></div>
       <ul><li data-i18n="h_ch2">২টি চ্যানেল</li><li data-i18n="h_m2000">২,০০০ মেসেজ</li></ul>
-      <a class="btn" href="/auth.html" data-i18n="h_buy">নিন</a>
+      <a class="btn" href="/auth.html" data-plan="standard" data-i18n="h_buy">নিন</a>
     </div>
     <div class="card plan best">
       <span class="badge" data-i18n="h_best">সেরা</span>
       <h3>Pro</h3>
       <div class="price">৳2,099 <small>· RM 79 <span data-i18n="h_month">/ মাস</span></small></div>
       <ul><li data-i18n="h_chall">সব চ্যানেল</li><li data-i18n="h_m10000">১০,০০০ মেসেজ</li></ul>
-      <a class="btn" href="/auth.html" data-i18n="h_buy">নিন</a>
+      <a class="btn" href="/auth.html" data-plan="pro" data-i18n="h_buy">নিন</a>
     </div>
   </div>
   <div class="note" data-i18n="h_meta">WhatsApp-এর মেসেজ ফি Meta আলাদাভাবে নেয়।</div>
@@ -79,5 +80,34 @@
 
 <footer>© 2026 Kothabot · kothabot.com</footer>
 <script src="/lang.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var DASH = ["ড্যাশবোর্ড", "Dashboard", "Papan pemuka"];
+var loggedIn = false;
+var navBtn = document.getElementById("navBtn");
+function paintNav() {
+  if (loggedIn) navBtn.textContent = DASH[{ bn: 0, en: 1, ms: 2 }[getLang()]];
+}
+window.onLangChange = paintNav;
+document.querySelectorAll("a[data-plan]").forEach(function (a) {
+  a.addEventListener("click", function () {
+    try { localStorage.setItem("kb_plan", a.getAttribute("data-plan")); } catch (e) {}
+  });
+});
+try {
+  var sb = supabase.createClient(
+    "https://dnlpvyvnrxkgawlgjqxh.supabase.co",
+    "sb_publishable_Z1cOeHPlK-8jF1X0V_o1hA_RXPcwnce"
+  );
+  sb.auth.getSession().then(function (r) {
+    if (r.data && r.data.session) {
+      loggedIn = true;
+      navBtn.removeAttribute("data-i18n");
+      navBtn.href = "/dashboard.html";
+      paintNav();
+    }
+  });
+} catch (e) {}
+</script>
 </body>
 </html>
