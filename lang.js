@@ -182,12 +182,8 @@
   window.getLang = function () { return cur; };
 
   function paint() {
-    var bs = document.querySelectorAll("#langSwitch button");
-    for (var i = 0; i < bs.length; i++) {
-      var on = bs[i].getAttribute("data-l") === cur;
-      bs[i].style.background = on ? "#0f766e" : "transparent";
-      bs[i].style.color = on ? "#fff" : "#0f766e";
-    }
+    var sel = document.getElementById("langSel");
+    if (sel) sel.value = cur;
   }
   function apply() {
     document.documentElement.lang = cur;
@@ -208,19 +204,34 @@
   };
 
   function mount() {
-    var box = document.createElement("div");
-    box.id = "langSwitch";
-    box.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;background:#fff;border:1px solid #0f766e;border-radius:99px;padding:3px;display:flex;gap:2px;box-shadow:0 2px 8px rgba(0,0,0,.15);font-family:system-ui,sans-serif";
+    var wrap = document.createElement("span");
+    wrap.id = "langSwitch";
+    wrap.style.cssText = "display:inline-flex;align-items:center;gap:4px;font-family:system-ui,sans-serif";
+    var globe = document.createElement("span");
+    globe.textContent = "\uD83C\uDF10";
+    globe.style.cssText = "font-size:16px;line-height:1";
+    var sel = document.createElement("select");
+    sel.id = "langSel";
+    sel.setAttribute("aria-label", "Language");
+    sel.style.cssText = "width:auto;margin:0;padding:6px 8px;border-radius:8px;border:1px solid #fff;background:#fff;color:#0f766e;font-size:14px;cursor:pointer";
     LANGS.forEach(function (p) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.setAttribute("data-l", p[0]);
-      btn.textContent = p[1];
-      btn.style.cssText = "border:0;border-radius:99px;padding:7px 11px;font-size:13px;cursor:pointer;margin:0";
-      btn.onclick = function () { setLang(p[0]); };
-      box.appendChild(btn);
+      var o = document.createElement("option");
+      o.value = p[0]; o.textContent = p[1];
+      sel.appendChild(o);
     });
-    document.body.appendChild(box);
+    sel.onchange = function () { setLang(sel.value); };
+    wrap.appendChild(globe); wrap.appendChild(sel);
+    var slot = document.getElementById("langSlot");
+    var hd = document.querySelector("header");
+    if (slot) slot.appendChild(wrap);
+    else if (hd) {
+      hd.style.display = "flex"; hd.style.justifyContent = "space-between";
+      hd.style.alignItems = "center"; hd.style.gap = "10px";
+      hd.appendChild(wrap);
+    } else {
+      wrap.style.position = "fixed"; wrap.style.top = "10px"; wrap.style.right = "10px"; wrap.style.zIndex = "9999";
+      document.body.appendChild(wrap);
+    }
     apply();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
