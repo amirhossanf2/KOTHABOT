@@ -1,0 +1,228 @@
+// Kothabot ভাষা ফাইল: বাংলা (bn), English (en), Bahasa Malaysia (ms)
+// প্রতিটি লেখা: "কী": [বাংলা, English, Malay]
+(function () {
+  var T = {
+    err: ["সমস্যা: ", "Problem: ", "Masalah: "],
+
+    // হোম পাতা
+    h_title: ["Kothabot - আপনার ব্যবসার AI সহকারী", "Kothabot - AI assistant for your business", "Kothabot - Pembantu AI untuk perniagaan anda"],
+    h_login: ["লগইন", "Log in", "Log masuk"],
+    h_hero1: ["আপনার ব্যবসার হয়ে AI উত্তর দেবে, দিনরাত ২৪ ঘণ্টা", "AI replies to your customers for you, 24 hours a day", "AI membalas pelanggan anda, 24 jam sehari"],
+    h_hero2: ["WhatsApp আর Facebook Messenger-এ গ্রাহকের মেসেজের উত্তর নিজে নিজেই চলে যায়।", "Customer messages on WhatsApp and Facebook Messenger are answered automatically.", "Mesej pelanggan di WhatsApp dan Facebook Messenger dibalas secara automatik."],
+    h_start: ["শুরু করুন", "Get started", "Mulakan"],
+    h_how: ["কীভাবে কাজ করে", "How it works", "Cara ia berfungsi"],
+    h_s1t: ["অ্যাকাউন্ট খুলুন", "Create an account", "Buat akaun"],
+    h_s1d: ["ইমেইল দিয়ে এক মিনিটে অ্যাকাউন্ট খুলুন।", "Sign up with your email in a minute.", "Daftar dengan e-mel anda dalam seminit."],
+    h_s2t: ["ব্যবসার তথ্য দিন", "Add your business info", "Masukkan maklumat perniagaan"],
+    h_s2d: ["পণ্য, দাম, ঠিকানা আর সাধারণ প্রশ্নের উত্তর লিখে রাখুন।", "Enter your products, prices, address and common questions.", "Isi produk, harga, alamat dan soalan lazim."],
+    h_s3t: ["চ্যানেল যুক্ত করুন", "Connect your channels", "Sambungkan saluran"],
+    h_s3d: ["WhatsApp আর Messenger সংযুক্ত করুন।", "Connect WhatsApp and Messenger.", "Sambungkan WhatsApp dan Messenger."],
+    h_s4t: ["AI উত্তর দেবে", "AI replies for you", "AI membalas untuk anda"],
+    h_s4d: ["আপনার তথ্য দেখে AI গ্রাহককে নিজে উত্তর দেয়।", "AI answers customers using your information.", "AI menjawab pelanggan berdasarkan maklumat anda."],
+    h_plans: ["প্যাকেজ", "Packages", "Pakej"],
+    h_month: ["/ মাস", "/ month", "/ bulan"],
+    h_ch1: ["১টি চ্যানেল", "1 channel", "1 saluran"],
+    h_ch2: ["২টি চ্যানেল", "2 channels", "2 saluran"],
+    h_chall: ["সব চ্যানেল", "All channels", "Semua saluran"],
+    h_m500: ["৫০০ মেসেজ", "500 messages", "500 mesej"],
+    h_m2000: ["২,০০০ মেসেজ", "2,000 messages", "2,000 mesej"],
+    h_m10000: ["১০,০০০ মেসেজ", "10,000 messages", "10,000 mesej"],
+    h_best: ["সেরা", "Best value", "Terbaik"],
+    h_buy: ["নিন", "Choose", "Pilih"],
+    h_meta: [
+      "WhatsApp-এর মেসেজ ফি Meta আলাদাভাবে নেয়। এটা প্যাকেজের দামের বাইরে, সরাসরি আপনার কার্ড থেকে কাটে। প্রতিটি WhatsApp নম্বরে প্রতি মাসের প্রথম ১,০০০ উত্তর Meta-র পক্ষ থেকে বিনামূল্যে, এরপর সামান্য ফি।",
+      "WhatsApp message fees are charged separately by Meta, outside the package price, directly to your card. Meta gives the first 1,000 replies per WhatsApp number each month free, with a small fee after that.",
+      "Yuran mesej WhatsApp dikenakan oleh Meta secara berasingan, di luar harga pakej, terus daripada kad anda. Meta memberi 1,000 balasan pertama setiap bulan untuk setiap nombor WhatsApp secara percuma, selepas itu dikenakan yuran kecil."
+    ],
+
+    // লগইন পাতা
+    a_title: ["Kothabot - লগইন", "Kothabot - Log in", "Kothabot - Log masuk"],
+    a_tab_in: ["লগইন", "Log in", "Log masuk"],
+    a_tab_up: ["নতুন অ্যাকাউন্ট", "New account", "Akaun baharu"],
+    a_email: ["ইমেইল", "Email", "E-mel"],
+    a_pw: ["পাসওয়ার্ড", "Password", "Kata laluan"],
+    a_pwhint: ["কমপক্ষে ৬ অক্ষর", "At least 6 characters", "Sekurang-kurangnya 6 aksara"],
+    a_btn_in: ["লগইন করুন", "Log in", "Log masuk"],
+    a_btn_up: ["অ্যাকাউন্ট খুলুন", "Create account", "Buat akaun"],
+    a_wait: ["অপেক্ষা করুন...", "Please wait...", "Sila tunggu..."],
+    a_confirm: [
+      "আপনার ইমেইলে একটা কনফার্মেশন লিংক পাঠানো হয়েছে। লিংকে ট্যাপ করে অ্যাকাউন্ট চালু করুন।",
+      "A confirmation link has been sent to your email. Tap the link to activate your account.",
+      "Pautan pengesahan telah dihantar ke e-mel anda. Ketik pautan itu untuk mengaktifkan akaun anda."
+    ],
+
+    // ড্যাশবোর্ড
+    d_title: ["Kothabot - ড্যাশবোর্ড", "Kothabot - Dashboard", "Kothabot - Papan pemuka"],
+    d_logout: ["লগআউট", "Log out", "Log keluar"],
+    d_loading: ["লোড হচ্ছে...", "Loading...", "Memuatkan..."],
+    d_welcome: ["স্বাগতম, {email}", "Welcome, {email}", "Selamat datang, {email}"],
+    d_sub_on: ["আপনার প্যাকেজ চালু আছে: {plan}", "Your package is active: {plan}", "Pakej anda aktif: {plan}"],
+    d_sub_off: ["এখনো কোনো প্যাকেজ চালু নেই।", "No active package yet.", "Belum ada pakej aktif."],
+    d_biz_h: ["আপনার ব্যবসার তথ্য", "Your business information", "Maklumat perniagaan anda"],
+    d_biz_name: ["ব্যবসার নাম", "Business name", "Nama perniagaan"],
+    d_biz_desc: ["ব্যবসা সম্পর্কে ছোট বিবরণ", "Short description of your business", "Penerangan ringkas tentang perniagaan anda"],
+    d_biz_faq: [
+      "সাধারণ প্রশ্ন ও উত্তর (দাম, সময়, ঠিকানা, ডেলিভারি ইত্যাদি)",
+      "Common questions and answers (prices, hours, address, delivery, etc.)",
+      "Soalan lazim dan jawapan (harga, waktu, alamat, penghantaran, dll.)"
+    ],
+    d_save: ["সংরক্ষণ করুন", "Save", "Simpan"],
+    d_saving: ["সংরক্ষণ হচ্ছে...", "Saving...", "Menyimpan..."],
+    d_saved: ["সংরক্ষণ হয়েছে ✓", "Saved ✓", "Disimpan ✓"],
+    d_pay_h: ["প্যাকেজ ও পেমেন্ট", "Package and payment", "Pakej dan pembayaran"],
+    d_need_biz: [
+      "আগে ওপরে ব্যবসার তথ্য সংরক্ষণ করুন, তারপর পেমেন্ট করতে পারবেন।",
+      "Save your business information above first, then you can pay.",
+      "Simpan maklumat perniagaan di atas dahulu, kemudian anda boleh membayar."
+    ],
+    d_plan: ["প্যাকেজ বেছে নিন", "Choose a package", "Pilih pakej"],
+    d_method: ["কোন মাধ্যমে পাঠাবেন", "Pay using", "Bayar melalui"],
+    d_amount: ["টাকার পরিমাণ: {amt}", "Amount: {amt}", "Jumlah: {amt}"],
+    d_bdt: ["{n} টাকা", "{n} BDT", "{n} BDT"],
+    d_per_month: ["/মাস", "/month", "/bulan"],
+    d_or_qr: ["অথবা QR স্ক্যান করে পাঠান:", "Or scan the QR code to pay:", "Atau imbas kod QR untuk membayar:"],
+    d_myr_note: [
+      "টাকা পাঠানোর পর পেমেন্টের স্ক্রিনশট নিচে আপলোড করুন। স্ক্রিনশটে অ্যামাউন্ট আর সময় দেখা যেতে হবে।",
+      "After paying, upload a screenshot of the payment below. The amount and time must be visible.",
+      "Selepas membayar, muat naik tangkapan skrin pembayaran di bawah. Jumlah dan masa mesti kelihatan."
+    ],
+    d_shot: ["পেমেন্টের স্ক্রিনশট", "Payment screenshot", "Tangkapan skrin pembayaran"],
+    d_shot_opt: ["(ঐচ্ছিক, সর্বোচ্চ ৩ MB)", "(optional, max 3 MB)", "(pilihan, maks 3 MB)"],
+    d_shot_req: ["(আবশ্যক, সর্বোচ্চ ৩ MB)", "(required, max 3 MB)", "(wajib, maks 3 MB)"],
+    d_submit: ["পেমেন্ট জমা দিন", "Submit payment", "Hantar pembayaran"],
+    d_submitting: ["জমা হচ্ছে...", "Submitting...", "Menghantar..."],
+    d_done: [
+      "জমা হয়েছে ✓ আমরা যাচাই করে প্যাকেজ চালু করব।",
+      "Submitted ✓ We will verify it and activate your package.",
+      "Dihantar ✓ Kami akan mengesahkan dan mengaktifkan pakej anda."
+    ],
+    d_st_pending: ["যাচাই চলছে", "Under review", "Dalam semakan"],
+    d_st_verified: ["নিশ্চিত", "Confirmed", "Disahkan"],
+    d_st_rejected: ["বাতিল", "Rejected", "Ditolak"],
+    d_ch_h: ["চ্যানেল সংযোগ", "Channel connection", "Sambungan saluran"],
+    d_ch_soon: [
+      "WhatsApp ও Messenger সংযোগ শীঘ্রই আসছে।",
+      "WhatsApp and Messenger connection is coming soon.",
+      "Sambungan WhatsApp dan Messenger akan tiba tidak lama lagi."
+    ],
+    e_trx: [
+      "লেনদেন নম্বর ঠিক নয়। মেসেজ বা অ্যাপ থেকে দেখে আবার লিখুন।",
+      "The transaction ID is not valid. Check your message or app and enter it again.",
+      "ID transaksi tidak sah. Semak mesej atau aplikasi anda dan masukkan semula."
+    ],
+    e_bd_num: [
+      "নম্বর ১১ সংখ্যার হতে হবে (01 দিয়ে শুরু)।",
+      "The number must be 11 digits and start with 01.",
+      "Nombor mesti 11 digit dan bermula dengan 01."
+    ],
+    e_myr_snd: ["আপনার ফোন নম্বর বা নাম লিখুন।", "Enter your phone number or name.", "Masukkan nombor telefon atau nama anda."],
+    e_shot_need: ["পেমেন্টের স্ক্রিনশট দিন।", "Please add the payment screenshot.", "Sila lampirkan tangkapan skrin pembayaran."],
+    e_shot_big: [
+      "স্ক্রিনশট ৩ MB-এর বেশি। ছোট ছবি দিন।",
+      "The screenshot is over 3 MB. Please use a smaller image.",
+      "Tangkapan skrin melebihi 3 MB. Sila guna imej yang lebih kecil."
+    ],
+    e_shot_up: ["স্ক্রিনশট দেওয়া যায়নি: ", "Could not upload the screenshot: ", "Tidak dapat memuat naik tangkapan skrin: "],
+    e_dup: ["এই লেনদেন নম্বর আগেই জমা দেওয়া হয়েছে।", "This transaction ID was already submitted.", "ID transaksi ini telah dihantar."],
+
+    // পেমেন্টের মাধ্যম
+    grp_bd: ["বাংলাদেশ (টাকা)", "Bangladesh (BDT)", "Bangladesh (BDT)"],
+    grp_my: ["মালয়েশিয়া (রিঙ্গিত)", "Malaysia (MYR)", "Malaysia (MYR)"],
+    p_name: ["নাম", "Name", "Nama"],
+    p_trx_bkash: ["বিকাশ TrxID", "bKash TrxID", "bKash TrxID"],
+    p_trx_nagad: ["নগদ TrxID", "Nagad TrxID", "Nagad TrxID"],
+    p_trx_ref: ["রেফারেন্স / ট্রানজেকশন নম্বর", "Reference / transaction number", "Rujukan / nombor transaksi"],
+    p_snd_bd: ["যে নম্বর থেকে টাকা পাঠিয়েছেন", "Number you sent the money from", "Nombor yang anda gunakan untuk menghantar wang"],
+    p_snd_my: ["আপনার ফোন নম্বর বা অ্যাকাউন্টের নাম", "Your phone number or account name", "Nombor telefon atau nama akaun anda"],
+    p_how_bkash: [
+      "বিকাশ থেকে Send Money করে এই নম্বরে টাকা পাঠান:",
+      "Send money to this number using bKash \"Send Money\":",
+      "Hantar wang ke nombor ini melalui \"Send Money\" bKash:"
+    ],
+    p_how_nagad: [
+      "নগদ থেকে Send Money করে এই নম্বরে টাকা পাঠান:",
+      "Send money to this number using Nagad \"Send Money\":",
+      "Hantar wang ke nombor ini melalui \"Send Money\" Nagad:"
+    ],
+    p_how_tng: [
+      "Touch 'n Go eWallet অ্যাকাউন্ট নম্বরে টাকা পাঠান:",
+      "Send money to this Touch 'n Go eWallet account number:",
+      "Hantar wang ke nombor akaun Touch 'n Go eWallet ini:"
+    ],
+    p_how_hlb: [
+      "Hong Leong Bank অ্যাকাউন্টে ট্রান্সফার করুন (অন্য ব্যাংক থেকে DuitNow বা Interbank Transfer-ও চলবে):",
+      "Transfer to this Hong Leong Bank account (DuitNow or interbank transfer from other banks also works):",
+      "Pindahkan wang ke akaun Hong Leong Bank ini (DuitNow atau pindahan antara bank dari bank lain juga boleh):"
+    ],
+    p_how_shopeepay: [
+      "ShopeePay অ্যাকাউন্ট নম্বরে টাকা পাঠান:",
+      "Send money to this ShopeePay account number:",
+      "Hantar wang ke nombor akaun ShopeePay ini:"
+    ]
+  };
+
+  var LANGS = [["bn", "বাংলা"], ["en", "English"], ["ms", "Melayu"]];
+  var IDX = { bn: 0, en: 1, ms: 2 };
+
+  function detect() {
+    try { var s = localStorage.getItem("kb_lang"); if (s && IDX[s] !== undefined) return s; } catch (e) {}
+    var n = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").toLowerCase();
+    if (n.indexOf("bn") === 0) return "bn";
+    if (n.indexOf("ms") === 0 || n.indexOf("id") === 0) return "ms";
+    return "en";
+  }
+  var cur = detect();
+
+  // t("কী") বা t("কী", {নাম: মান})। কী না পেলে কী-টাই ফেরত দেয়।
+  window.t = function (k, vars) {
+    var s = T[k] ? T[k][IDX[cur]] : k;
+    if (vars) for (var v in vars) s = s.split("{" + v + "}").join(vars[v]);
+    return s;
+  };
+  window.getLang = function () { return cur; };
+
+  function paint() {
+    var bs = document.querySelectorAll("#langSwitch button");
+    for (var i = 0; i < bs.length; i++) {
+      var on = bs[i].getAttribute("data-l") === cur;
+      bs[i].style.background = on ? "#0f766e" : "transparent";
+      bs[i].style.color = on ? "#fff" : "#0f766e";
+    }
+  }
+  function apply() {
+    document.documentElement.lang = cur;
+    var a = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < a.length; i++) a[i].textContent = t(a[i].getAttribute("data-i18n"));
+    var b = document.querySelectorAll("[data-i18n-ph]");
+    for (var j = 0; j < b.length; j++) b[j].placeholder = t(b[j].getAttribute("data-i18n-ph"));
+    var tk = document.body && document.body.getAttribute("data-title");
+    if (tk) document.title = t(tk);
+    paint();
+    if (typeof window.onLangChange === "function") window.onLangChange();
+  }
+  window.setLang = function (l) {
+    if (IDX[l] === undefined) return;
+    cur = l;
+    try { localStorage.setItem("kb_lang", l); } catch (e) {}
+    apply();
+  };
+
+  function mount() {
+    var box = document.createElement("div");
+    box.id = "langSwitch";
+    box.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;background:#fff;border:1px solid #0f766e;border-radius:99px;padding:3px;display:flex;gap:2px;box-shadow:0 2px 8px rgba(0,0,0,.15);font-family:system-ui,sans-serif";
+    LANGS.forEach(function (p) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-l", p[0]);
+      btn.textContent = p[1];
+      btn.style.cssText = "border:0;border-radius:99px;padding:7px 11px;font-size:13px;cursor:pointer;margin:0";
+      btn.onclick = function () { setLang(p[0]); };
+      box.appendChild(btn);
+    });
+    document.body.appendChild(box);
+    apply();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
+  else mount();
+})();
