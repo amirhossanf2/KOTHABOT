@@ -60,11 +60,81 @@
     d_sub_off: ["এখনো কোনো প্যাকেজ চালু নেই।", "No active package yet.", "Belum ada pakej aktif."],
     d_biz_h: ["আপনার ব্যবসার তথ্য", "Your business information", "Maklumat perniagaan anda"],
     d_biz_name: ["ব্যবসার নাম", "Business name", "Nama perniagaan"],
-    d_biz_desc: ["ব্যবসা সম্পর্কে ছোট বিবরণ", "Short description of your business", "Penerangan ringkas tentang perniagaan anda"],
+    d_biz_desc: [
+      "বিবরণ: কী বিক্রি করেন, পণ্য ও দাম, খোলা-বন্ধের সময়, ঠিকানা, ডেলিভারি",
+      "Description: what you sell, products and prices, opening hours, address, delivery",
+      "Penerangan: apa yang dijual, produk dan harga, waktu operasi, alamat, penghantaran"
+    ],
+    d_biz_desc_ph: [
+      "যেমন: আমরা টি-শার্ট বিক্রি করি। সাদা টি-শার্ট RM 35, কালো RM 38। সকাল ১০টা থেকে রাত ৮টা খোলা। ঠিকানা: ...",
+      "Example: We sell t-shirts. White RM 35, black RM 38. Open 10am-8pm. Address: ...",
+      "Contoh: Kami jual baju-T. Putih RM 35, hitam RM 38. Buka 10 pagi-8 malam. Alamat: ..."
+    ],
     d_biz_faq: [
-      "সাধারণ প্রশ্ন ও উত্তর (দাম, সময়, ঠিকানা, ডেলিভারি ইত্যাদি)",
-      "Common questions and answers (prices, hours, address, delivery, etc.)",
-      "Soalan lazim dan jawapan (harga, waktu, alamat, penghantaran, dll.)"
+      "সাধারণ প্রশ্ন ও উত্তর (ঐচ্ছিক)",
+      "Common questions and answers (optional)",
+      "Soalan lazim dan jawapan (pilihan)"
+    ],
+    d_web: [
+      "আপনার ওয়েবসাইটের লিংক (ঐচ্ছিক)",
+      "Your website link (optional)",
+      "Pautan laman web anda (pilihan)"
+    ],
+    d_web_hint: [
+      "ওয়েবসাইট থাকলে লিংক দিয়ে \"তথ্য আনুন\" চাপুন। AI সাইট পড়ে নিচের বিবরণের ঘরে লিখে দেবে। তারপর আপনি দেখে ঠিক করে সংরক্ষণ করুন।",
+      "If you have a website, paste the link and press \"Import info\". The AI reads the site and writes the description for you. Then check it, fix it and save.",
+      "Jika ada laman web, tampal pautan dan tekan \"Ambil maklumat\". AI akan baca laman itu dan tulis penerangan. Kemudian semak, betulkan dan simpan."
+    ],
+    d_web_btn: ["তথ্য আনুন", "Import info", "Ambil maklumat"],
+    d_web_busy: [
+      "সাইট পড়া হচ্ছে, এক মিনিট পর্যন্ত লাগতে পারে...",
+      "Reading your site, this can take up to a minute...",
+      "Membaca laman web, mungkin mengambil masa sehingga seminit..."
+    ],
+    d_web_done: [
+      "তথ্য এসেছে। নিচের বিবরণ দেখে, ভুল থাকলে ঠিক করে সংরক্ষণ করুন ✓",
+      "Info imported. Check the description below, fix any mistakes and save ✓",
+      "Maklumat diambil. Semak penerangan di bawah, betulkan kesilapan dan simpan ✓"
+    ],
+    d_web_bad: [
+      "https:// দিয়ে শুরু হওয়া ঠিক লিংক দিন।",
+      "Enter a valid link starting with https://",
+      "Masukkan pautan sah bermula dengan https://"
+    ],
+    d_web_replace: [
+      "বিবরণের ঘরে আগের লেখা আছে। নতুন তথ্য দিয়ে বদলাবেন?",
+      "The description already has text. Replace it with the imported info?",
+      "Penerangan sudah ada teks. Gantikan dengan maklumat yang diambil?"
+    ],
+    d_web_warn: [
+      "AI-এর আনা তথ্য ভুল বা পুরোনো হতে পারে। সংরক্ষণের আগে প্রতিটা দাম নিজে মিলিয়ে নিন।",
+      "AI-imported info can be wrong or out of date. Check every price yourself before saving.",
+      "Maklumat dari AI mungkin salah atau lapuk. Semak setiap harga sendiri sebelum simpan."
+    ],
+    d_pg: [
+      "Facebook Page ID (Messenger বটের জন্য)",
+      "Facebook Page ID (for the Messenger bot)",
+      "ID Halaman Facebook (untuk bot Messenger)"
+    ],
+    d_pg_hint: [
+      "Page ID কোথায় পাবেন: আপনার Facebook Page → About → Page transparency → Page ID। শুধু সংখ্যা।",
+      "Where to find it: your Facebook Page → About → Page transparency → Page ID. Numbers only.",
+      "Di mana nak cari: Halaman Facebook anda → About → Page transparency → Page ID. Nombor sahaja."
+    ],
+    d_pg_bad: [
+      "Page ID শুধু সংখ্যা হতে হবে (৫ থেকে ২০ অঙ্ক)।",
+      "Page ID must be numbers only (5 to 20 digits).",
+      "ID Halaman mesti nombor sahaja (5 hingga 20 digit)."
+    ],
+    d_pg_dup: [
+      "এই Page ID অন্য একটা অ্যাকাউন্টে আগে থেকেই আছে।",
+      "This Page ID is already used by another account.",
+      "ID Halaman ini sudah digunakan oleh akaun lain."
+    ],
+    d_web_err: [
+      "সাইট থেকে তথ্য আনা যায়নি: ",
+      "Could not import from the site: ",
+      "Tidak dapat ambil maklumat dari laman: "
     ],
     d_save: ["সংরক্ষণ করুন", "Save", "Simpan"],
     d_saving: ["সংরক্ষণ হচ্ছে...", "Saving...", "Menyimpan..."],
