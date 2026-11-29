@@ -7,68 +7,78 @@
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,sans-serif;background:#f0fdfa;color:#134e4a;line-height:1.5}
-  header{background:#0f766e;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
-  header b{font-size:22px}
-  header a{color:#fff;text-decoration:none;border:1px solid #fff;padding:7px 14px;border-radius:8px}
+  header{background:#022c22;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+  header b{font-size:22px;letter-spacing:.3px}
+  header b span{color:#34d399}
+  header a{color:#fff;text-decoration:none;border:1px solid #34d399;padding:7px 14px;border-radius:99px}
   header .hr{display:flex;gap:8px;align-items:center}
-  .hero{text-align:center;padding:48px 20px 36px;max-width:720px;margin:0 auto}
-  .hero h1{font-size:28px;margin:0 0 12px}
-  .hero p{font-size:17px;margin:0 0 24px;color:#115e59}
-  .btn{display:inline-block;background:#0f766e;color:#fff;text-decoration:none;padding:13px 28px;border-radius:10px;font-size:18px}
-  section{max-width:900px;margin:0 auto;padding:24px 20px}
-  h2{text-align:center;margin:0 0 20px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-  .card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
-  .card h3{margin:6px 0 4px;font-size:17px}
+  .hero{background:radial-gradient(circle at 50% 0,#0f766e 0,#064e3b 45%,#022c22 100%);color:#fff;text-align:center;padding:56px 20px 64px}
+  .hero .in{max-width:720px;margin:0 auto}
+  .pill{display:inline-block;border:1px solid #34d399;color:#6ee7b7;border-radius:99px;padding:5px 14px;font-size:13px;margin-bottom:16px}
+  .hero h1{font-size:30px;line-height:1.3;margin:0 0 14px}
+  .hero p{font-size:17px;margin:0 0 26px;color:#a7f3d0}
+  .btn{display:inline-block;background:linear-gradient(90deg,#34d399,#2dd4bf);color:#022c22;font-weight:700;text-decoration:none;padding:14px 30px;border-radius:12px;font-size:18px;box-shadow:0 6px 18px rgba(52,211,153,.4)}
+  section{max-width:920px;margin:0 auto;padding:34px 20px 10px}
+  h2{text-align:center;margin:0 0 22px;font-size:26px;color:#0f766e}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .card{background:#fff;border-radius:16px;padding:20px 18px;box-shadow:0 6px 18px rgba(15,118,110,.12);border-top:5px solid var(--c,#14b8a6)}
+  .card h3{margin:8px 0 4px;font-size:18px;color:var(--c,#0f766e)}
   .card p{margin:0;font-size:14px;color:#475569}
-  .num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#0f766e;color:#fff;align-items:center;justify-content:center;font-weight:700}
-  .plan{text-align:center;position:relative}
-  .plan.best{border:2px solid #0f766e}
-  .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#0f766e;color:#fff;font-size:12px;padding:3px 12px;border-radius:99px}
-  .price{font-size:26px;font-weight:700;margin:8px 0}
-  .price small{font-size:14px;font-weight:400;color:#475569}
-  .plan ul{list-style:none;padding:0;margin:0 0 14px;font-size:14px;color:#475569}
-  .plan .btn{font-size:16px;padding:10px 22px}
-  .note{background:#fefce8;border:1px solid #fde68a;border-radius:10px;padding:14px;font-size:14px;max-width:760px;margin:10px auto}
-  footer{text-align:center;padding:30px 20px 80px;font-size:13px;color:#64748b}
+  .num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--c,#14b8a6);color:#fff;align-items:center;justify-content:center;font-weight:700}
+  .s1{--c:#14b8a6}.s2{--c:#0ea5e9}.s3{--c:#8b5cf6}.s4{--c:#f59e0b}
+  .plan{text-align:center;position:relative;--t:#e0f2fe;background:linear-gradient(180deg,var(--t) 0,#fff 55%);border-top-width:6px}
+  .plan.basic{--c:#0ea5e9;--t:#e0f2fe}
+  .plan.standard{--c:#8b5cf6;--t:#ede9fe}
+  .plan.pro{--c:#f59e0b;--t:#fef3c7;transform:scale(1.03)}
+  .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#f59e0b;color:#fff;font-size:12px;font-weight:700;padding:3px 14px;border-radius:99px;white-space:nowrap}
+  .price{font-size:28px;font-weight:800;margin:8px 0;color:#0f172a}
+  .price small{display:block;font-size:14px;font-weight:500;color:#475569}
+  .plan ul{list-style:none;padding:0;margin:0 0 16px;font-size:15px;color:#334155}
+  .plan li{padding:4px 0}
+  .plan li:before{content:"\2713 ";color:var(--c);font-weight:700}
+  .plan .btn{background:var(--c);color:#fff;font-size:16px;padding:11px 26px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+  .note{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:12px;padding:14px;font-size:14px;max-width:760px;margin:22px auto 0}
+  footer{background:#022c22;color:#a7f3d0;text-align:center;padding:30px 20px 90px;font-size:13px;margin-top:40px}
+  #wa{position:fixed;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:50;font-size:15px}
 </style>
 </head>
 <body data-title="h_title">
-<header><b>Kothabot</b><div class="hr"><span id="langSlot"></span><a id="navBtn" href="/auth.html" data-i18n="h_login">লগইন</a></div></header>
+<header><b>Kotha<span>bot</span></b><div class="hr"><span id="langSlot"></span><a id="navBtn" href="/auth.html" data-i18n="h_login">লগইন</a></div></header>
 
-<div class="hero">
+<div class="hero"><div class="in">
+  <span class="pill">AI · WhatsApp · Messenger</span>
   <h1 data-i18n="h_hero1">আপনার ব্যবসার হয়ে AI উত্তর দেবে, দিনরাত ২৪ ঘণ্টা</h1>
   <p data-i18n="h_hero2">WhatsApp আর Facebook Messenger-এ গ্রাহকের মেসেজের উত্তর নিজে নিজেই চলে যায়।</p>
   <a class="btn" href="/auth.html" data-i18n="h_start">শুরু করুন</a>
-</div>
+</div></div>
 
 <section>
   <h2 data-i18n="h_how">কীভাবে কাজ করে</h2>
   <div class="grid">
-    <div class="card"><span class="num">1</span><h3 data-i18n="h_s1t">অ্যাকাউন্ট খুলুন</h3><p data-i18n="h_s1d">ইমেইল দিয়ে এক মিনিটে অ্যাকাউন্ট খুলুন।</p></div>
-    <div class="card"><span class="num">2</span><h3 data-i18n="h_s2t">ব্যবসার তথ্য দিন</h3><p data-i18n="h_s2d">পণ্য, দাম, ঠিকানা আর সাধারণ প্রশ্নের উত্তর লিখে রাখুন।</p></div>
-    <div class="card"><span class="num">3</span><h3 data-i18n="h_s3t">চ্যানেল যুক্ত করুন</h3><p data-i18n="h_s3d">WhatsApp আর Messenger সংযুক্ত করুন।</p></div>
-    <div class="card"><span class="num">4</span><h3 data-i18n="h_s4t">AI উত্তর দেবে</h3><p data-i18n="h_s4d">আপনার তথ্য দেখে AI গ্রাহককে নিজে উত্তর দেয়।</p></div>
+    <div class="card s1"><span class="num">1</span><h3 data-i18n="h_s1t">অ্যাকাউন্ট খুলুন</h3><p data-i18n="h_s1d">ইমেইল দিয়ে এক মিনিটে অ্যাকাউন্ট খুলুন।</p></div>
+    <div class="card s2"><span class="num">2</span><h3 data-i18n="h_s2t">ব্যবসার তথ্য দিন</h3><p data-i18n="h_s2d">পণ্য, দাম, ঠিকানা আর সাধারণ প্রশ্নের উত্তর লিখে রাখুন।</p></div>
+    <div class="card s3"><span class="num">3</span><h3 data-i18n="h_s3t">চ্যানেল যুক্ত করুন</h3><p data-i18n="h_s3d">WhatsApp আর Messenger সংযুক্ত করুন।</p></div>
+    <div class="card s4"><span class="num">4</span><h3 data-i18n="h_s4t">AI উত্তর দেবে</h3><p data-i18n="h_s4d">আপনার তথ্য দেখে AI গ্রাহককে নিজে উত্তর দেয়।</p></div>
   </div>
 </section>
 
 <section>
   <h2 data-i18n="h_plans">প্যাকেজ</h2>
   <div class="grid">
-    <div class="card plan">
+    <div class="card plan basic">
       <h3>Basic</h3>
       <div class="price">৳500 <small>· RM 19 <span data-i18n="h_month">/ মাস</span></small></div>
       <ul><li data-i18n="h_ch1">১টি চ্যানেল</li><li data-i18n="h_m500">৫০০ মেসেজ</li></ul>
       <a class="btn" href="/auth.html" data-plan="basic" data-i18n="h_buy">নিন</a>
     </div>
-    <div class="card plan">
+    <div class="card plan standard">
       <h3>Standard</h3>
       <div class="price">৳1,000 <small>· RM 39 <span data-i18n="h_month">/ মাস</span></small></div>
       <ul><li data-i18n="h_ch2">২টি চ্যানেল</li><li data-i18n="h_m2000">২,০০০ মেসেজ</li></ul>
       <a class="btn" href="/auth.html" data-plan="standard" data-i18n="h_buy">নিন</a>
     </div>
-    <div class="card plan best">
-      <span class="badge" data-i18n="h_best">সেরা</span>
+    <div class="card plan pro">
+      <span class="badge">&#9733; <span data-i18n="h_best">সেরা</span></span>
       <h3>Pro</h3>
       <div class="price">৳2,099 <small>· RM 79 <span data-i18n="h_month">/ মাস</span></small></div>
       <ul><li data-i18n="h_chall">সব চ্যানেল</li><li data-i18n="h_m10000">১০,০০০ মেসেজ</li></ul>
@@ -79,16 +89,31 @@
 </section>
 
 <footer>© 2026 Kothabot · kothabot.com</footer>
+
+<a id="wa" href="#" target="_blank" rel="noopener">
+  <span style="font-size:22px">&#128172;</span>
+  <span id="waTxt">Contact us</span>
+</a>
+
 <script src="/lang.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+var WA_NUM = "60138074605";
+var WA = {
+  label: ["যোগাযোগ করুন", "Contact us", "Hubungi kami"],
+  msg: ["হ্যালো, Kothabot সম্পর্কে জানতে চাই।", "Hello, I would like to know more about Kothabot.", "Helo, saya ingin tahu lebih lanjut tentang Kothabot."]
+};
 var DASH = ["ড্যাশবোর্ড", "Dashboard", "Papan pemuka"];
 var loggedIn = false;
 var navBtn = document.getElementById("navBtn");
-function paintNav() {
-  if (loggedIn) navBtn.textContent = DASH[{ bn: 0, en: 1, ms: 2 }[getLang()]];
+function idx(){ return { bn: 0, en: 1, ms: 2 }[getLang()]; }
+function paintAll() {
+  if (loggedIn) navBtn.textContent = DASH[idx()];
+  document.getElementById("waTxt").textContent = WA.label[idx()];
+  document.getElementById("wa").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(WA.msg[idx()]);
 }
-window.onLangChange = paintNav;
+window.onLangChange = paintAll;
+paintAll();
 document.querySelectorAll("a[data-plan]").forEach(function (a) {
   a.addEventListener("click", function () {
     try { localStorage.setItem("kb_plan", a.getAttribute("data-plan")); } catch (e) {}
@@ -104,7 +129,7 @@ try {
       loggedIn = true;
       navBtn.removeAttribute("data-i18n");
       navBtn.href = "/dashboard.html";
-      paintNav();
+      paintAll();
     }
   });
 } catch (e) {}
