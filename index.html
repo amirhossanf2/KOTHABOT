@@ -32,7 +32,10 @@
   .plan.pro{--c:#f59e0b;--t:#fef3c7;transform:scale(1.03)}
   .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#f59e0b;color:#fff;font-size:12px;font-weight:700;padding:3px 14px;border-radius:99px;white-space:nowrap}
   .price{font-size:28px;font-weight:800;margin:8px 0;color:#0f172a}
-  .price small{display:block;font-size:14px;font-weight:500;color:#475569}
+  .per{font-size:14px;color:#475569;margin:-4px 0 10px}
+  .cur{display:flex;justify-content:center;gap:0;margin:0 auto 24px;width:max-content;max-width:100%;background:#fff;border-radius:99px;padding:4px;box-shadow:0 4px 12px rgba(15,118,110,.15)}
+  .cur button{border:0;background:transparent;color:#0f766e;font-weight:700;font-size:15px;padding:9px 18px;border-radius:99px;cursor:pointer;font-family:inherit}
+  .cur button.on{background:linear-gradient(90deg,#0f766e,#14b8a6);color:#fff}
   .plan ul{list-style:none;padding:0;margin:0 0 16px;font-size:15px;color:#334155}
   .plan li{padding:4px 0}
   .plan li:before{content:"\2713 ";color:var(--c);font-weight:700}
@@ -64,23 +67,24 @@
 
 <section>
   <h2 data-i18n="h_plans">প্যাকেজ</h2>
+  <div class="cur"><button type="button" id="cBDT">&#127463;&#127465; Bangladesh &#2547;</button><button type="button" id="cMYR">&#127474;&#127486; Malaysia RM</button></div>
   <div class="grid">
     <div class="card plan basic">
       <h3>Basic</h3>
-      <div class="price">৳500 <small>· RM 19 <span data-i18n="h_month">/ মাস</span></small></div>
+      <div class="price" data-bdt="৳500" data-myr="RM 19">৳500</div><div class="per" data-i18n="h_month">/ মাস</div>
       <ul><li data-i18n="h_ch1">১টি চ্যানেল</li><li data-i18n="h_m500">৫০০ মেসেজ</li></ul>
       <a class="btn" href="/auth.html" data-plan="basic" data-i18n="h_buy">নিন</a>
     </div>
     <div class="card plan standard">
       <h3>Standard</h3>
-      <div class="price">৳1,000 <small>· RM 39 <span data-i18n="h_month">/ মাস</span></small></div>
+      <div class="price" data-bdt="৳1,000" data-myr="RM 39">৳1,000</div><div class="per" data-i18n="h_month">/ মাস</div>
       <ul><li data-i18n="h_ch2">২টি চ্যানেল</li><li data-i18n="h_m2000">২,০০০ মেসেজ</li></ul>
       <a class="btn" href="/auth.html" data-plan="standard" data-i18n="h_buy">নিন</a>
     </div>
     <div class="card plan pro">
       <span class="badge">&#9733; <span data-i18n="h_best">সেরা</span></span>
       <h3>Pro</h3>
-      <div class="price">৳2,099 <small>· RM 79 <span data-i18n="h_month">/ মাস</span></small></div>
+      <div class="price" data-bdt="৳2,099" data-myr="RM 79">৳2,099</div><div class="per" data-i18n="h_month">/ মাস</div>
       <ul><li data-i18n="h_chall">সব চ্যানেল</li><li data-i18n="h_m10000">১০,০০০ মেসেজ</li></ul>
       <a class="btn" href="/auth.html" data-plan="pro" data-i18n="h_buy">নিন</a>
     </div>
@@ -106,6 +110,29 @@ var WA = {
 var DASH = ["ড্যাশবোর্ড", "Dashboard", "Papan pemuka"];
 var loggedIn = false;
 var navBtn = document.getElementById("navBtn");
+var cur = "BDT";
+(function(){
+  var c = null;
+  try { c = localStorage.getItem("kb_cur"); } catch (e) {}
+  if (c !== "BDT" && c !== "MYR") {
+    var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    if (tz === "Asia/Kuala_Lumpur" || tz === "Asia/Kuching") c = "MYR";
+    else if (tz === "Asia/Dhaka") c = "BDT";
+    else c = (getLang() === "ms") ? "MYR" : "BDT";
+  }
+  cur = c;
+})();
+function paintCur(){
+  document.getElementById("cBDT").className = cur === "BDT" ? "on" : "";
+  document.getElementById("cMYR").className = cur === "MYR" ? "on" : "";
+  document.querySelectorAll(".price").forEach(function (p) {
+    p.textContent = p.getAttribute(cur === "MYR" ? "data-myr" : "data-bdt");
+  });
+}
+function setCur(c){ cur = c; try { localStorage.setItem("kb_cur", c); } catch (e) {} paintCur(); }
+document.getElementById("cBDT").onclick = function(){ setCur("BDT"); };
+document.getElementById("cMYR").onclick = function(){ setCur("MYR"); };
+paintCur();
 function idx(){ return { bn: 0, en: 1, ms: 2 }[getLang()]; }
 function paintAll() {
   if (loggedIn) navBtn.textContent = DASH[idx()];
