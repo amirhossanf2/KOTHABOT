@@ -3,71 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kothabot - আপনার ব্যবসার এআই সহকারী</title>
+<title>Kothabot</title>
 <style>
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,sans-serif;color:#134e4a;background:#fff;line-height:1.6}
+  body{margin:0;font-family:system-ui,sans-serif;background:#f0fdfa;color:#134e4a;line-height:1.5}
   header{background:#0f766e;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
   header b{font-size:22px}
-  header a{color:#fff;text-decoration:none;border:1px solid #fff;padding:6px 14px;border-radius:8px;font-size:15px}
-  .hero{background:#f0fdfa;text-align:center;padding:50px 20px}
-  .hero h1{font-size:30px;margin:0 0 12px;color:#0f766e}
-  .hero p{max-width:560px;margin:0 auto 22px;font-size:18px}
-  .btn{display:inline-block;background:#0f766e;color:#fff;text-decoration:none;padding:13px 26px;border-radius:10px;font-size:17px}
-  section{max-width:980px;margin:0 auto;padding:40px 20px}
-  h2{text-align:center;color:#0f766e;margin-top:0}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-  .card{background:#f0fdfa;border-radius:12px;padding:20px}
-  .card h3{margin:0 0 8px;color:#0f766e}
-  .price{border:2px solid #99f6e4;background:#fff;text-align:center}
-  .price.best{border-color:#0f766e}
-  .price .tk{font-size:32px;font-weight:700;color:#0f766e}
-  .price ul{list-style:none;padding:0;margin:12px 0 18px}
-  .note{max-width:720px;margin:20px auto 0;background:#fefce8;border:1px solid #fde68a;border-radius:10px;padding:14px;font-size:14px}
-  footer{background:#134e4a;color:#fff;text-align:center;padding:22px 20px;font-size:14px}
+  header a{color:#fff;text-decoration:none;border:1px solid #fff;padding:7px 14px;border-radius:8px}
+  .hero{text-align:center;padding:48px 20px 36px;max-width:720px;margin:0 auto}
+  .hero h1{font-size:28px;margin:0 0 12px}
+  .hero p{font-size:17px;margin:0 0 24px;color:#115e59}
+  .btn{display:inline-block;background:#0f766e;color:#fff;text-decoration:none;padding:13px 28px;border-radius:10px;font-size:18px}
+  section{max-width:900px;margin:0 auto;padding:24px 20px}
+  h2{text-align:center;margin:0 0 20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+  .card h3{margin:6px 0 4px;font-size:17px}
+  .card p{margin:0;font-size:14px;color:#475569}
+  .num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#0f766e;color:#fff;align-items:center;justify-content:center;font-weight:700}
+  .plan{text-align:center;position:relative}
+  .plan.best{border:2px solid #0f766e}
+  .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#0f766e;color:#fff;font-size:12px;padding:3px 12px;border-radius:99px}
+  .price{font-size:26px;font-weight:700;margin:8px 0}
+  .price small{font-size:14px;font-weight:400;color:#475569}
+  .plan ul{list-style:none;padding:0;margin:0 0 14px;font-size:14px;color:#475569}
+  .plan .btn{font-size:16px;padding:10px 22px}
+  .note{background:#fefce8;border:1px solid #fde68a;border-radius:10px;padding:14px;font-size:14px;max-width:760px;margin:10px auto}
+  footer{text-align:center;padding:30px 20px 80px;font-size:13px;color:#64748b}
 </style>
 </head>
-<body>
-<header><b>Kothabot</b><a href="/auth.html">লগইন</a></header>
+<body data-title="h_title">
+<header><b>Kothabot</b><a href="/auth.html" data-i18n="h_login">লগইন</a></header>
 
 <div class="hero">
-  <h1>আপনার ব্যবসার হয়ে এআই উত্তর দেবে, ২৪ ঘণ্টা</h1>
-  <p>WhatsApp ও Facebook Messenger-এ গ্রাহকের প্রশ্নের উত্তর নিজে নিজেই দেবে Kothabot। আপনি শুধু ব্যবসার তথ্য দিন।</p>
-  <a class="btn" href="/auth.html">শুরু করুন</a>
+  <h1 data-i18n="h_hero1">আপনার ব্যবসার হয়ে AI উত্তর দেবে, দিনরাত ২৪ ঘণ্টা</h1>
+  <p data-i18n="h_hero2">WhatsApp আর Facebook Messenger-এ গ্রাহকের মেসেজের উত্তর নিজে নিজেই চলে যায়।</p>
+  <a class="btn" href="/auth.html" data-i18n="h_start">শুরু করুন</a>
 </div>
 
 <section>
-  <h2>কীভাবে কাজ করে</h2>
+  <h2 data-i18n="h_how">কীভাবে কাজ করে</h2>
   <div class="grid">
-    <div class="card"><h3>১. অ্যাকাউন্ট খুলুন</h3>ইমেইল দিয়ে সহজে সাইন আপ করুন।</div>
-    <div class="card"><h3>২. ব্যবসার তথ্য দিন</h3>পণ্য, দাম, ঠিকানা ও সাধারণ প্রশ্নের উত্তর লিখুন।</div>
-    <div class="card"><h3>৩. চ্যানেল যুক্ত করুন</h3>আপনার WhatsApp ও Messenger সংযোগ করুন।</div>
-    <div class="card"><h3>৪. এআই উত্তর দেবে</h3>গ্রাহকের মেসেজে আপনার তথ্য থেকে সঙ্গে সঙ্গে উত্তর যাবে।</div>
+    <div class="card"><span class="num">1</span><h3 data-i18n="h_s1t">অ্যাকাউন্ট খুলুন</h3><p data-i18n="h_s1d">ইমেইল দিয়ে এক মিনিটে অ্যাকাউন্ট খুলুন।</p></div>
+    <div class="card"><span class="num">2</span><h3 data-i18n="h_s2t">ব্যবসার তথ্য দিন</h3><p data-i18n="h_s2d">পণ্য, দাম, ঠিকানা আর সাধারণ প্রশ্নের উত্তর লিখে রাখুন।</p></div>
+    <div class="card"><span class="num">3</span><h3 data-i18n="h_s3t">চ্যানেল যুক্ত করুন</h3><p data-i18n="h_s3d">WhatsApp আর Messenger সংযুক্ত করুন।</p></div>
+    <div class="card"><span class="num">4</span><h3 data-i18n="h_s4t">AI উত্তর দেবে</h3><p data-i18n="h_s4d">আপনার তথ্য দেখে AI গ্রাহককে নিজে উত্তর দেয়।</p></div>
   </div>
 </section>
 
 <section>
-  <h2>প্যাকেজ</h2>
+  <h2 data-i18n="h_plans">প্যাকেজ</h2>
   <div class="grid">
-    <div class="card price">
-      <h3>Basic</h3><div class="tk">৫০০ ৳<small>/মাস</small></div>
-      <ul><li>১টি চ্যানেল</li><li>মাসে ৫০০ মেসেজ</li></ul>
-      <a class="btn" href="/auth.html">নিন</a>
+    <div class="card plan">
+      <h3>Basic</h3>
+      <div class="price">৳500 <small>· RM 19 <span data-i18n="h_month">/ মাস</span></small></div>
+      <ul><li data-i18n="h_ch1">১টি চ্যানেল</li><li data-i18n="h_m500">৫০০ মেসেজ</li></ul>
+      <a class="btn" href="/auth.html" data-i18n="h_buy">নিন</a>
     </div>
-    <div class="card price">
-      <h3>Standard</h3><div class="tk">১,০০০ ৳<small>/মাস</small></div>
-      <ul><li>২টি চ্যানেল</li><li>মাসে ২,০০০ মেসেজ</li></ul>
-      <a class="btn" href="/auth.html">নিন</a>
+    <div class="card plan">
+      <h3>Standard</h3>
+      <div class="price">৳1,000 <small>· RM 39 <span data-i18n="h_month">/ মাস</span></small></div>
+      <ul><li data-i18n="h_ch2">২টি চ্যানেল</li><li data-i18n="h_m2000">২,০০০ মেসেজ</li></ul>
+      <a class="btn" href="/auth.html" data-i18n="h_buy">নিন</a>
     </div>
-    <div class="card price best">
-      <h3>Pro</h3><div class="tk">২,০৯৯ ৳<small>/মাস</small></div>
-      <ul><li>সব চ্যানেল</li><li>মাসে ১০,০০০ মেসেজ</li></ul>
-      <a class="btn" href="/auth.html">নিন</a>
+    <div class="card plan best">
+      <span class="badge" data-i18n="h_best">সেরা</span>
+      <h3>Pro</h3>
+      <div class="price">৳2,099 <small>· RM 79 <span data-i18n="h_month">/ মাস</span></small></div>
+      <ul><li data-i18n="h_chall">সব চ্যানেল</li><li data-i18n="h_m10000">১০,০০০ মেসেজ</li></ul>
+      <a class="btn" href="/auth.html" data-i18n="h_buy">নিন</a>
     </div>
   </div>
-  <div class="note">দ্রষ্টব্য: WhatsApp-এর মেসেজ ফি Meta নেয়, যা আমাদের প্যাকেজের দামের বাইরে। এই ফি আপনার নিজের কার্ড থেকে সরাসরি Meta-কে দিতে হবে। প্রতি WhatsApp নম্বরে মাসে প্রথম ১,০০০ উত্তর Meta-র নিয়মে বিনামূল্যে থাকে, এর বেশি হলে সামান্য ফি লাগে।</div>
+  <div class="note" data-i18n="h_meta">WhatsApp-এর মেসেজ ফি Meta আলাদাভাবে নেয়।</div>
 </section>
 
 <footer>© 2026 Kothabot · kothabot.com</footer>
+<script src="/lang.js"></script>
 </body>
 </html>
