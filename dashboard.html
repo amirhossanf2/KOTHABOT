@@ -34,9 +34,11 @@
   <div id="plansWrap" style="display:none">
     <label data-i18n="d_plan">প্যাকেজ বেছে নিন</label>
     <div id="plans"></div>
+    <p style="margin:6px 0 10px;font-size:13px"><a href="#" id="curAlt" style="color:#7c3aed;font-weight:600"></a></p>
     <p id="pickMsg" class="soon" style="display:none"></p>
   </div>
   <form id="pf" style="display:none">
+    <div id="region" style="display:inline-block;background:#ede9fe;color:#5b21b6;font-weight:700;padding:6px 14px;border-radius:99px;font-size:14px;margin-bottom:4px"></div>
     <label for="method" data-i18n="d_method">কোন মাধ্যমে পাঠাবেন</label>
     <select id="method"></select>
     <div class="pay">
@@ -83,9 +85,23 @@ const X = {
   home: ["হোম", "Home", "Utama"],
   pick: ["বেছে নিন", "Select", "Pilih"],
   picked: ["বাছা হয়েছে ✓", "Selected ✓", "Dipilih ✓"],
+  region_BDT: ["\uD83C\uDDE7\uD83C\uDDE9 বাংলাদেশ পেমেন্ট (৳)", "\uD83C\uDDE7\uD83C\uDDE9 Bangladesh payment (৳)", "\uD83C\uDDE7\uD83C\uDDE9 Pembayaran Bangladesh (৳)"],
+  region_MYR: ["\uD83C\uDDF2\uD83C\uDDFE মালয়েশিয়া পেমেন্ট (RM)", "\uD83C\uDDF2\uD83C\uDDFE Malaysia payment (RM)", "\uD83C\uDDF2\uD83C\uDDFE Pembayaran Malaysia (RM)"],
+  alt_BDT: ["RM-এ পেমেন্ট করতে চান?", "Want to pay in RM?", "Mahu bayar dalam RM?"],
+  alt_MYR: ["৳ (বাংলাদেশি টাকা)-য় পেমেন্ট করতে চান?", "Want to pay in ৳ (BDT)?", "Mahu bayar dalam ৳ (BDT)?"],
   pick_first: ["আগে ওপর থেকে একটা প্যাকেজ বেছে নিন।", "Choose a package above first.", "Sila pilih pakej di atas dahulu."]
 };
 function tx(k){ return X[k][{bn:0, en:1, ms:2}[getLang()]]; }
+function curNow(){
+  var o = null;
+  try { o = localStorage.getItem("kb_cur_o"); } catch (e) {}
+  if (o === "BDT" || o === "MYR") return o;
+  var l = getLang();
+  if (l === "bn") return "BDT";
+  if (l === "ms") return "MYR";
+  var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  return tz === "Asia/Dhaka" ? "BDT" : "MYR";
+}
 const FEAT = { basic: ["h_ch1", "h_m500"], standard: ["h_ch2", "h_m2000"], pro: ["h_chall", "h_m10000"] };
 
 let user = null, bizId = null, plans = [], selPlan = null, payRows = [], subPlan = null;
@@ -106,12 +122,14 @@ function buildMethods(){
   const keep = $("method").value;
   const sel = $("method"); sel.textContent = "";
   const groups = {};
-  Object.keys(METHODS).forEach(k => {
+  Object.keys(METHODS).filter(k => METHODS[k].cur === curNow()).forEach(k => {
     const g = METHODS[k].group;
     if (!groups[g]) { groups[g] = document.createElement("optgroup"); groups[g].label = t(g); sel.appendChild(groups[g]); }
     const o = document.createElement("option"); o.value = k; o.textContent = lab(METHODS[k]); groups[g].appendChild(o);
   });
-  if (keep && METHODS[keep]) sel.value = keep;
+  if (keep && METHODS[keep] && METHODS[keep].cur === curNow()) sel.value = keep;
+  $("region").textContent = tx("region_" + curNow());
+  const al = $("curAlt"); al.textContent = tx("alt_" + curNow());
 }
 function renderPlans(){
   const box = $("plans"); box.textContent = "";
@@ -120,8 +138,8 @@ function renderPlans(){
     if (p.id === "pro") { const st = document.createElement("span"); st.className = "star"; st.textContent = "\u2605 " + t("h_best"); c.appendChild(st); }
     const h = document.createElement("h3"); h.textContent = p.name; c.appendChild(h);
     const pp = document.createElement("div"); pp.className = "pp";
-    pp.textContent = "৳" + Number(p.price_bdt).toLocaleString("en-US");
-    const sm = document.createElement("small"); sm.textContent = "RM " + Number(p.price_myr) + " " + t("h_month"); pp.appendChild(sm);
+    pp.textContent = curNow() === "MYR" ? "RM " + Number(p.price_myr) : "৳" + Number(p.price_bdt).toLocaleString("en-US");
+    const sm = document.createElement("small"); sm.textContent = t("h_month"); pp.appendChild(sm);
     c.appendChild(pp);
     const ul = document.createElement("ul");
     (FEAT[p.id] || []).forEach(k => { const li = document.createElement("li"); li.textContent = t(k); ul.appendChild(li); });
@@ -191,7 +209,14 @@ function renderAll(){
   buildMethods(); renderPlans(); showPayForm(); updateAmt(); renderPayments();
   $("msg").textContent = ""; $("pmsg").textContent = "";
 }
-window.onLangChange = renderAll;
+window.onLangChange = function () { try { localStorage.removeItem("kb_cur_o"); } catch (e) {} renderAll(); };
+document.addEventListener("click", function (e) {
+  if (e.target && e.target.id === "curAlt") {
+    e.preventDefault();
+    try { localStorage.setItem("kb_cur_o", curNow() === "BDT" ? "MYR" : "BDT"); } catch (x) {}
+    renderAll();
+  }
+});
 
 async function init(){
   const { data } = await sb.auth.getSession();
