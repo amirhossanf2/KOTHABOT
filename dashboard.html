@@ -13,12 +13,18 @@
   .box{max-width:560px;margin:24px auto;background:#fff;padding:22px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
   h2{margin-top:0}
   label{display:block;margin:12px 0 4px;font-size:14px}
-  input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;font-family:inherit}
+  input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;font-family:inherit;background:#fff}
   textarea{min-height:120px}
   .go{width:100%;margin-top:16px;padding:13px;border:0;border-radius:8px;background:#0f766e;color:#fff;font-size:17px;cursor:pointer}
-  #msg{margin-top:12px;font-size:14px}
+  .go:disabled{opacity:.5}
+  .msg{margin-top:12px;font-size:14px}
   .err{color:#b91c1c}.ok{color:#15803d}
   .soon{background:#fefce8;border:1px solid #fde68a;padding:12px;border-radius:8px;font-size:14px}
+  .pay{background:#fdf2f8;border:1px solid #fbcfe8;padding:14px;border-radius:10px;margin:12px 0}
+  .pay .num{font-size:24px;font-weight:700;color:#be185d;letter-spacing:1px}
+  .row{border-top:1px solid #e2e8f0;padding:10px 0;font-size:14px}
+  .tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:#e2e8f0}
+  .tag.verified{background:#bbf7d0}.tag.rejected{background:#fecaca}
 </style>
 </head>
 <body>
@@ -26,6 +32,7 @@
 
 <div class="box">
   <p id="hello">লোড হচ্ছে...</p>
+  <p id="subStatus"></p>
   <h2>আপনার ব্যবসার তথ্য</h2>
   <form id="f">
     <label for="name">ব্যবসার নাম</label>
@@ -36,12 +43,38 @@
     <textarea id="faq"></textarea>
     <button class="go" type="submit">সংরক্ষণ করুন</button>
   </form>
-  <div id="msg"></div>
+  <div class="msg" id="msg"></div>
+</div>
+
+<div class="box">
+  <h2>প্যাকেজ ও পেমেন্ট</h2>
+  <p id="needBiz" class="soon">আগে ওপরে ব্যবসার তথ্য সংরক্ষণ করুন, তারপর পেমেন্ট করতে পারবেন।</p>
+  <form id="pf" style="display:none">
+    <label for="plan">প্যাকেজ বেছে নিন</label>
+    <select id="plan"></select>
+    <label for="method">কোন মাধ্যমে পাঠাবেন</label>
+    <select id="method">
+      <option value="bkash">বিকাশ</option>
+      <option value="nagad">নগদ</option>
+    </select>
+    <div class="pay">
+      <div id="payHow"></div>
+      <div class="num">01708934001</div>
+      <div id="amt" style="margin-top:6px"></div>
+    </div>
+    <label for="trx">TrxID (লেনদেন আইডি)</label>
+    <input id="trx" required autocomplete="off" placeholder="যেমন: ABC1D2E3F4">
+    <label for="snd">যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
+    <input id="snd" required inputmode="numeric" placeholder="01XXXXXXXXX">
+    <button class="go" id="pgo" type="submit">পেমেন্ট জমা দিন</button>
+  </form>
+  <div class="msg" id="pmsg"></div>
+  <div id="plist"></div>
 </div>
 
 <div class="box">
   <h2>চ্যানেল সংযোগ</h2>
-  <div class="soon">WhatsApp ও Messenger সংযোগ এবং পেমেন্ট শীঘ্রই আসছে।</div>
+  <div class="soon">WhatsApp ও Messenger সংযোগ শীঘ্রই আসছে।</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -51,28 +84,89 @@ const sb = supabase.createClient(
   "sb_publishable_Z1cOeHPlK-8jF1X0V_o1hA_RXPcwnce"
 );
 const $ = id => document.getElementById(id);
-let user = null, bizId = null;
+let user = null, bizId = null, plans = [];
+const MNAME = { bkash: "বিকাশ", nagad: "নগদ", rocket: "রকেট" };
 
+function showPayForm(){
+  $("needBiz").style.display = bizId ? "none" : "block";
+  $("pf").style.display = bizId ? "block" : "none";
+}
+function updateAmt(){
+  const p = plans.find(x => x.id === $("plan").value);
+  $("amt").textContent = p ? "টাকার পরিমাণ: " + p.price_bdt + " টাকা" : "";
+  $("payHow").textContent = MNAME[$("method").value] + " থেকে Send Money করে এই নম্বরে টাকা পাঠান:";
+}
+async function loadPayments(){
+  if (!bizId) return;
+  const { data } = await sb.from("pending_payments").select("*").eq("business_id", bizId).order("created_at", { ascending: false });
+  const box = $("plist"); box.textContent = "";
+  (data || []).forEach(p => {
+    const d = document.createElement("div"); d.className = "row";
+    const label = {pending:"যাচাই চলছে", verified:"নিশ্চিত", rejected:"বাতিল"}[p.status] || p.status;
+    d.textContent = (MNAME[p.method] || p.method) + " · " + p.trx_id + " · " + p.amount_bdt + " টাকা · ";
+    const t = document.createElement("span"); t.className = "tag " + p.status; t.textContent = label;
+    d.appendChild(t); box.appendChild(d);
+  });
+}
+async function loadSub(){
+  if (!bizId) return;
+  const { data } = await sb.from("subscriptions").select("*").eq("business_id", bizId).eq("status","active").order("created_at",{ascending:false}).limit(1);
+  const s = data && data[0];
+  $("subStatus").textContent = s ? "আপনার প্যাকেজ চালু আছে: " + s.plan_id : "এখনো কোনো প্যাকেজ চালু নেই।";
+}
 async function init(){
   const { data } = await sb.auth.getSession();
   if (!data.session) { location.href = "/auth.html"; return; }
   user = data.session.user;
   $("hello").textContent = "স্বাগতম, " + user.email;
+  const pr = await sb.from("plans").select("*").order("price_bdt");
+  plans = pr.data || [];
+  plans.forEach(p => { const o = document.createElement("option"); o.value = p.id; o.textContent = p.name + " - " + p.price_bdt + " টাকা/মাস"; $("plan").appendChild(o); });
+  const q = new URLSearchParams(location.search).get("plan");
+  if (q && plans.some(p => p.id === q)) $("plan").value = q;
+  updateAmt();
   const { data: rows } = await sb.from("businesses").select("*").eq("owner_id", user.id).limit(1);
   if (rows && rows.length) {
     const b = rows[0]; bizId = b.id;
     $("name").value = b.name || ""; $("desc").value = b.description || ""; $("faq").value = b.faq || "";
   }
+  showPayForm(); loadPayments(); loadSub();
 }
+$("plan").onchange = updateAmt;
+$("method").onchange = updateAmt;
+
 $("f").onsubmit = async (e) => {
   e.preventDefault();
-  const msg = $("msg"); msg.className = ""; msg.textContent = "সংরক্ষণ হচ্ছে...";
+  const msg = $("msg"); msg.className = "msg"; msg.textContent = "সংরক্ষণ হচ্ছে...";
   const payload = { name: $("name").value.trim(), description: $("desc").value.trim(), faq: $("faq").value.trim(), owner_id: user.id };
   const q = bizId ? sb.from("businesses").update(payload).eq("id", bizId) : sb.from("businesses").insert(payload).select().single();
   const { data, error } = await q;
-  if (error) { msg.className = "err"; msg.textContent = "সমস্যা: " + error.message; return; }
-  if (!bizId && data) bizId = data.id;
-  msg.className = "ok"; msg.textContent = "সংরক্ষণ হয়েছে ✓";
+  if (error) { msg.className = "msg err"; msg.textContent = "সমস্যা: " + error.message; return; }
+  if (!bizId && data) { bizId = data.id; showPayForm(); }
+  msg.className = "msg ok"; msg.textContent = "সংরক্ষণ হয়েছে ✓";
+};
+
+$("pf").onsubmit = async (e) => {
+  e.preventDefault();
+  const pm = $("pmsg"); pm.className = "msg"; pm.textContent = "জমা হচ্ছে...";
+  const p = plans.find(x => x.id === $("plan").value);
+  const method = $("method").value;
+  const trx = $("trx").value.trim().toUpperCase();
+  const snd = $("snd").value.trim();
+  if (!/^[A-Z0-9]{8,12}$/.test(trx)) { pm.className = "msg err"; pm.textContent = "TrxID ঠিক নয়। মেসেজ থেকে দেখে আবার লিখুন।"; return; }
+  if (!/^01[0-9]{9}$/.test(snd)) { pm.className = "msg err"; pm.textContent = "নম্বর ১১ সংখ্যার হতে হবে (01 দিয়ে শুরু)।"; return; }
+  $("pgo").disabled = true;
+  const { error } = await sb.from("pending_payments").insert({
+    business_id: bizId, plan_id: p.id, method: method, trx_id: trx, sender_number: snd, amount_bdt: p.price_bdt
+  });
+  $("pgo").disabled = false;
+  if (error) {
+    pm.className = "msg err";
+    pm.textContent = error.message.includes("duplicate") ? "এই TrxID আগেই জমা দেওয়া হয়েছে।" : "সমস্যা: " + error.message;
+    return;
+  }
+  pm.className = "msg ok"; pm.textContent = "জমা হয়েছে ✓ আমরা যাচাই করে প্যাকেজ চালু করব।";
+  $("trx").value = ""; loadPayments();
 };
 $("out").onclick = async () => { await sb.auth.signOut(); location.href = "/auth.html"; };
 init();
