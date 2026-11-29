@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kothabot</title>
 <link rel="stylesheet" href="/dash.css">
+<style>
+  .cur{display:flex;justify-content:center;margin:8px auto 14px;width:max-content;max-width:100%;background:#fff;border-radius:99px;padding:4px;box-shadow:0 4px 12px rgba(15,118,110,.18)}
+  .cur button{border:0;background:transparent;color:#0f766e;font-weight:700;font-size:15px;padding:10px 20px;border-radius:99px;cursor:pointer;font-family:inherit}
+  .cur button.on{background:linear-gradient(90deg,#0f766e,#14b8a6);color:#fff;box-shadow:0 3px 10px rgba(15,118,110,.4)}
+</style>
 </head>
 <body data-title="d_title">
 <header>
@@ -33,8 +38,8 @@
   <p id="needBiz" class="soon" data-i18n="d_need_biz">আগে ওপরে ব্যবসার তথ্য সংরক্ষণ করুন।</p>
   <div id="plansWrap" style="display:none">
     <label data-i18n="d_plan">প্যাকেজ বেছে নিন</label>
+    <div class="cur"><button type="button" id="cBDT">&#127463;&#127465; &#2547; BDT</button><button type="button" id="cMYR">&#127474;&#127486; RM MYR</button></div>
     <div id="plans"></div>
-    <p style="margin:6px 0 10px;font-size:13px"><a href="#" id="curAlt" style="color:#7c3aed;font-weight:600"></a></p>
     <p id="pickMsg" class="soon" style="display:none"></p>
   </div>
   <form id="pf" style="display:none">
@@ -87,8 +92,6 @@ const X = {
   picked: ["বাছা হয়েছে ✓", "Selected ✓", "Dipilih ✓"],
   region_BDT: ["\uD83C\uDDE7\uD83C\uDDE9 বাংলাদেশ পেমেন্ট (৳)", "\uD83C\uDDE7\uD83C\uDDE9 Bangladesh payment (৳)", "\uD83C\uDDE7\uD83C\uDDE9 Pembayaran Bangladesh (৳)"],
   region_MYR: ["\uD83C\uDDF2\uD83C\uDDFE মালয়েশিয়া পেমেন্ট (RM)", "\uD83C\uDDF2\uD83C\uDDFE Malaysia payment (RM)", "\uD83C\uDDF2\uD83C\uDDFE Pembayaran Malaysia (RM)"],
-  alt_BDT: ["RM-এ পেমেন্ট করতে চান?", "Want to pay in RM?", "Mahu bayar dalam RM?"],
-  alt_MYR: ["৳ (বাংলাদেশি টাকা)-য় পেমেন্ট করতে চান?", "Want to pay in ৳ (BDT)?", "Mahu bayar dalam ৳ (BDT)?"],
   pick_first: ["আগে ওপর থেকে একটা প্যাকেজ বেছে নিন।", "Choose a package above first.", "Sila pilih pakej di atas dahulu."]
 };
 function tx(k){ return X[k][{bn:0, en:1, ms:2}[getLang()]]; }
@@ -129,7 +132,8 @@ function buildMethods(){
   });
   if (keep && METHODS[keep] && METHODS[keep].cur === curNow()) sel.value = keep;
   $("region").textContent = tx("region_" + curNow());
-  const al = $("curAlt"); al.textContent = tx("alt_" + curNow());
+  $("cBDT").className = curNow() === "BDT" ? "on" : "";
+  $("cMYR").className = curNow() === "MYR" ? "on" : "";
 }
 function renderPlans(){
   const box = $("plans"); box.textContent = "";
@@ -210,13 +214,9 @@ function renderAll(){
   $("msg").textContent = ""; $("pmsg").textContent = "";
 }
 window.onLangChange = function () { try { localStorage.removeItem("kb_cur_o"); } catch (e) {} renderAll(); };
-document.addEventListener("click", function (e) {
-  if (e.target && e.target.id === "curAlt") {
-    e.preventDefault();
-    try { localStorage.setItem("kb_cur_o", curNow() === "BDT" ? "MYR" : "BDT"); } catch (x) {}
-    renderAll();
-  }
-});
+function pickCur(c){ try { localStorage.setItem("kb_cur_o", c); } catch (e) {} renderAll(); }
+$("cBDT").onclick = function () { pickCur("BDT"); };
+$("cMYR").onclick = function () { pickCur("MYR"); };
 
 async function init(){
   const { data } = await sb.auth.getSession();
