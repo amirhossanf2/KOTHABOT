@@ -18,7 +18,7 @@ const SUPABASE_KEY = "sb_publishable_Z1cOeHPlK-8jF1X0V_o1hA_RXPcwnce"; // public
 const BASE_RULES = [
   "You are the friendly customer-support assistant of a small business, replying on Facebook Messenger.",
   "RULES:",
-    "1. LANGUAGE (most important). Decide the reply language ONLY from the customer's latest message. The language of the BUSINESS INFO must NOT influence it.",
+  "1. LANGUAGE (most important). Decide the reply language ONLY from the customer's latest message. The language of the BUSINESS INFO must NOT influence it.",
   "   - Bangla script (e.g. 'হুডি আছে?') -> reply in Bangla script.",
   "   - English words ('Hi', 'do you have shirts') -> reply in English.",
   "   - Malay or Indonesian ('apa khabar', 'ada baju?', 'berapa harga') -> reply in Malay (Bahasa Malaysia), normal Latin spelling.",
@@ -91,23 +91,33 @@ function validSignature(raw, header, secret) {
 
 async function askGemini(userText, systemPrompt) {
   const url = "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent";
-  const r = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: systemPrompt }] },
-      contents: [{ role: "user", parts: [{ text: userText }] }],
-      generationConfig: { temperature: 0.4, maxOutputTokens: 1000 }
-    })
-  });
-  const data = await r.json();
-  if (!r.ok) {
-    console.error("Gemini error", r.status, JSON.stringify(data).slice(0, 500));
-    return null;
+  // Try up to 3 times (free tier sometimes answers busy or empty)
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: "user", parts: [{ text: userText }] }],
+          generationConfig: { temperature: 0.3, maxOutputTokens: 1000 }
+        })
+      });
+      const data = await r.json();
+      if (r.ok) {
+        const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+        const text = parts.map((p) => p.text || "").join("").trim();
+        if (text) return text;
+        console.error("Gemini empty answer, attempt", attempt, JSON.stringify(data).slice(0, 400));
+      } else {
+        console.error("Gemini error", r.status, "attempt", attempt, JSON.stringify(data).slice(0, 400));
+      }
+    } catch (e) {
+      console.error("Gemini fetch failed, attempt", attempt, e && e.message);
+    }
+    if (attempt < 3) await new Promise((ok) => setTimeout(ok, 1200));
   }
-  const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
-  const text = parts.map((p) => p.text || "").join("").trim();
-  return text || null;
+  return null;
 }
 
 async function sendMessage(psid, text) {
@@ -160,7 +170,7 @@ module.exports = async function handler(req, res) {
             if (!profile) { console.error("No shop profile for page", entry.id); continue; }
             if (msg.text) {
               const reply = await askGemini(msg.text, buildPrompt(profile));
-              await sendMessage(ev.sender.id, reply || "Maaf, ekhon uttor dite parchi na. Owner shigghoi reply debe. / Sorry, the owner will reply to you soon.");
+              await sendMessage(ev.sender.id, reply || "Sorry / Maaf / দুঃখিত: the owner will reply in this chat soon.");
             } else {
               await sendMessage(ev.sender.id, "Please send your question as text. / অনুগ্রহ করে লিখে প্রশ্ন পাঠান।");
             }
