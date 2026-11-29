@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms of Service – Kothabot</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:#f4f7f6;color:#1f2937;line-height:1.7}
+header{background:linear-gradient(135deg,#052e24,#0f766e);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header a.logo{color:#fff;text-decoration:none;font-weight:800;font-size:22px}
+header a.logo span{color:#5eead4}
+.lg button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 12px;margin-left:6px;font-size:14px;cursor:pointer}
+.lg button.on{background:#5eead4;color:#052e24;font-weight:700}
+main{max-width:780px;margin:22px auto;padding:0 16px 40px}
+.card{background:#fff;border-radius:14px;border-top:6px solid #8b5cf6;padding:22px 20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+h1{margin:0 0 4px;font-size:26px;color:#0f766e}
+.upd{color:#6b7280;font-size:14px;margin-bottom:14px}
+h2{font-size:18px;margin:22px 0 4px;color:#115e59}
+p{margin:4px 0}
+a{color:#0f766e}
+footer{text-align:center;color:#6b7280;font-size:13px;padding:18px}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/">Kotha<span>bot</span></a>
+  <div class="lg">
+    <button id="b-bn" onclick="setL('bn')">বাংলা</button>
+    <button id="b-en" onclick="setL('en')">English</button>
+    <button id="b-ms" onclick="setL('ms')">Melayu</button>
+  </div>
+</header>
+<main>
+  <div class="card" id="doc"></div>
+</main>
+<footer>© Kothabot · kothabot.com · <a id="pl" href="/privacy.html">Privacy Policy</a></footer>
+
+<script>
+var EMAIL = "support@kothabot.com";
+var D = {
+bn:{
+ title:"সেবার শর্ত", upd:"সর্বশেষ আপডেট: ২৯ নভেম্বর ২০২৬",
+ intro:"কথাবট (kothabot.com) ব্যবহার করলে আপনি নিচের শর্তগুলো মেনে নিচ্ছেন। শর্তে সম্মত না হলে সেবাটি ব্যবহার করবেন না।",
+ s:[
+ ["১. সেবা কী","কথাবট ব্যবসার জন্য একটি AI অটো-রিপ্লাই সেবা। আপনি আপনার ব্যবসার তথ্য দেন, আর AI সেই তথ্য ব্যবহার করে WhatsApp ও Messenger-এ আপনার গ্রাহকদের প্রশ্নের স্বয়ংক্রিয় উত্তর দেয়।"],
+ ["২. অ্যাকাউন্ট","সঠিক তথ্য দিয়ে অ্যাকাউন্ট খুলুন এবং পাসওয়ার্ড গোপন রাখুন। আপনার অ্যাকাউন্টে যা ঘটে তার দায়িত্ব আপনার। ১৮ বছরের কম বয়সীরা এই সেবা ব্যবহার করতে পারবেন না।"],
+ ["৩. প্ল্যান ও পেমেন্ট","সেবা মাসিক প্ল্যানে চলে। পেমেন্ট করার পর আমরা ট্রানজেকশন যাচাই করে সাবস্ক্রিপশন চালু করি। ভুল বা জাল পেমেন্ট তথ্য দিলে অ্যাকাউন্ট বন্ধ হতে পারে। ফেরত চাইলে সাপোর্টে ইমেইল করুন, আমরা ঘটনা দেখে সিদ্ধান্ত নেব।"],
+ ["৪. Meta (WhatsApp/Messenger) ফি ও নীতি","WhatsApp-এর মেসেজ ফি Meta আলাদাভাবে নেয়, যা কথাবটের প্ল্যান মূল্যের বাইরে। WhatsApp ও Messenger ব্যবহারের সময় আপনাকে Meta-র নিজস্ব নীতি ও শর্ত মানতে হবে। Meta-র নিয়ম বদলালে সেবার কিছু অংশ বদলাতে বা সাময়িক বন্ধ হতে পারে।"],
+ ["৫. AI উত্তর","AI-এর উত্তর কখনো ভুল বা অসম্পূর্ণ হতে পারে। আপনার তথ্য ঠিক ও হালনাগাদ রাখা আপনার দায়িত্ব। গুরুত্বপূর্ণ বিষয়ে (দাম, স্বাস্থ্য, আইনি) নিজে যাচাই করুন।"],
+ ["৬. যা করা নিষেধ","অবৈধ কাজ, প্রতারণা, স্প্যাম বা অনুমতি ছাড়া মার্কেটিং মেসেজ, হয়রানি বা ঘৃণামূলক বক্তব্য, অন্যের তথ্য অনুমতি ছাড়া ব্যবহার, এবং সেবা বা সিস্টেমের নিরাপত্তা ভাঙার চেষ্টা নিষিদ্ধ। নিয়ম ভাঙলে আমরা অ্যাকাউন্ট সীমিত বা বন্ধ করতে পারি।"],
+ ["৭. আপনার গ্রাহকের তথ্য","আপনার গ্রাহকদের থেকে মেসেজ নেওয়া ও তাদের তথ্য ব্যবহারের জন্য প্রয়োজনীয় অনুমতি নেওয়া আপনার দায়িত্ব। আমরা কীভাবে তথ্য ব্যবহার করি তা প্রাইভেসি পলিসিতে আছে।"],
+ ["৮. সেবার প্রাপ্যতা","আমরা সেবা চালু রাখতে চেষ্টা করি, কিন্তু নিরবচ্ছিন্ন চলার নিশ্চয়তা দিতে পারি না। রক্ষণাবেক্ষণ, Meta বা তৃতীয় পক্ষের সমস্যায় সেবা সাময়িক বন্ধ থাকতে পারে।"],
+ ["৯. দায়ের সীমা","আইনে যতটুকু অনুমোদিত, সেবা ব্যবহারে হওয়া পরোক্ষ ক্ষতি বা ব্যবসায়িক লোকসানের জন্য কথাবট দায়ী থাকবে না। আমাদের মোট দায় আপনার সর্বশেষ মাসে দেওয়া প্ল্যান ফির বেশি হবে না।"],
+ ["১০. অ্যাকাউন্ট বন্ধ করা","আপনি যেকোনো সময় ব্যবহার বন্ধ করতে পারেন। শর্ত ভাঙলে আমরাও অ্যাকাউন্ট বন্ধ করতে পারি। বন্ধ হলে আপনার তথ্য মোছার অনুরোধ করতে পারেন।"],
+ ["১১. শর্ত পরিবর্তন","আমরা শর্ত বদলাতে পারি। নতুন সংস্করণ এই পাতায় নতুন তারিখসহ প্রকাশ হবে। পরিবর্তনের পরও সেবা ব্যবহার করলে নতুন শর্ত মেনে নেওয়া ধরা হবে।"],
+ ["১২. যোগাযোগ","প্রশ্ন থাকলে ইমেইল করুন:"]
+ ]},
+en:{
+ title:"Terms of Service", upd:"Last updated: 29 November 2026",
+ intro:"By using Kothabot (kothabot.com) you agree to the terms below. If you do not agree, please do not use the service.",
+ s:[
+ ["1. The service","Kothabot is an AI auto-reply service for businesses. You provide information about your business, and the AI uses it to automatically answer your customers' questions on WhatsApp and Messenger."],
+ ["2. Accounts","Create your account with accurate information and keep your password secret. You are responsible for everything that happens in your account. People under 18 may not use the service."],
+ ["3. Plans and payment","The service runs on monthly plans. After you pay, we verify the transaction and activate your subscription. Providing false or fake payment details may lead to account suspension. If you want a refund, email support and we will review your case."],
+ ["4. Meta (WhatsApp/Messenger) fees and policies","WhatsApp message fees are charged separately by Meta and are not included in Kothabot's plan price. You must follow Meta's own policies and terms when using WhatsApp and Messenger. If Meta changes its rules, parts of the service may change or be paused."],
+ ["5. AI replies","AI replies can sometimes be wrong or incomplete. You are responsible for keeping your business information correct and up to date. Check important matters (prices, health, legal) yourself."],
+ ["6. What is not allowed","Illegal activity, fraud, spam or marketing messages without permission, harassment or hateful content, using other people's data without permission, and attempts to break the security of the service or its systems are prohibited. We may limit or close accounts that break these rules."],
+ ["7. Your customers' data","You are responsible for having the permissions needed to receive messages from your customers and to use their data. How we handle data is described in our Privacy Policy."],
+ ["8. Availability","We try to keep the service running but cannot guarantee uninterrupted operation. The service may be paused for maintenance or because of problems at Meta or other third parties."],
+ ["9. Limit of liability","To the extent allowed by law, Kothabot is not liable for indirect damage or business losses arising from use of the service. Our total liability will not exceed the plan fee you paid for the most recent month."],
+ ["10. Ending your account","You may stop using the service at any time. We may also close an account that breaks these terms. After closure you may ask us to delete your data."],
+ ["11. Changes to the terms","We may change these terms. The new version will be published on this page with an updated date. Continuing to use the service after a change means you accept the new terms."],
+ ["12. Contact","For questions, email:"]
+ ]},
+ms:{
+ title:"Terma Perkhidmatan", upd:"Kemas kini terakhir: 29 November 2026",
+ intro:"Dengan menggunakan Kothabot (kothabot.com), anda bersetuju dengan terma di bawah. Jika anda tidak bersetuju, sila jangan gunakan perkhidmatan ini.",
+ s:[
+ ["1. Perkhidmatan","Kothabot ialah perkhidmatan balasan automatik AI untuk perniagaan. Anda memberikan maklumat perniagaan anda, dan AI menggunakannya untuk menjawab soalan pelanggan anda secara automatik di WhatsApp dan Messenger."],
+ ["2. Akaun","Buka akaun dengan maklumat yang tepat dan rahsiakan kata laluan anda. Anda bertanggungjawab atas segala yang berlaku dalam akaun anda. Mereka yang berumur bawah 18 tahun tidak boleh menggunakan perkhidmatan ini."],
+ ["3. Pelan dan pembayaran","Perkhidmatan berjalan atas pelan bulanan. Selepas anda membayar, kami mengesahkan transaksi dan mengaktifkan langganan anda. Memberi butiran pembayaran palsu boleh menyebabkan akaun digantung. Jika anda mahukan bayaran balik, e-mel sokongan dan kami akan menyemak kes anda."],
+ ["4. Yuran dan dasar Meta (WhatsApp/Messenger)","Yuran mesej WhatsApp dikenakan secara berasingan oleh Meta dan tidak termasuk dalam harga pelan Kothabot. Anda mesti mematuhi dasar dan terma Meta sendiri apabila menggunakan WhatsApp dan Messenger. Jika Meta mengubah peraturannya, sebahagian perkhidmatan mungkin berubah atau dijeda."],
+ ["5. Balasan AI","Balasan AI kadangkala boleh salah atau tidak lengkap. Anda bertanggungjawab memastikan maklumat perniagaan anda betul dan terkini. Semak sendiri perkara penting (harga, kesihatan, undang-undang)."],
+ ["6. Perkara yang tidak dibenarkan","Aktiviti haram, penipuan, spam atau mesej pemasaran tanpa kebenaran, gangguan atau kandungan kebencian, menggunakan data orang lain tanpa kebenaran, dan percubaan memecahkan keselamatan perkhidmatan atau sistemnya adalah dilarang. Kami boleh menghadkan atau menutup akaun yang melanggar peraturan ini."],
+ ["7. Data pelanggan anda","Anda bertanggungjawab mendapatkan kebenaran yang diperlukan untuk menerima mesej daripada pelanggan anda dan menggunakan data mereka. Cara kami mengendalikan data diterangkan dalam Dasar Privasi kami."],
+ ["8. Ketersediaan","Kami berusaha memastikan perkhidmatan berjalan tetapi tidak dapat menjamin operasi tanpa gangguan. Perkhidmatan mungkin dijeda untuk penyelenggaraan atau kerana masalah di Meta atau pihak ketiga lain."],
+ ["9. Had liabiliti","Setakat yang dibenarkan oleh undang-undang, Kothabot tidak bertanggungjawab atas kerosakan tidak langsung atau kerugian perniagaan akibat penggunaan perkhidmatan. Jumlah liabiliti kami tidak akan melebihi yuran pelan yang anda bayar bagi bulan terkini."],
+ ["10. Menamatkan akaun","Anda boleh berhenti menggunakan perkhidmatan pada bila-bila masa. Kami juga boleh menutup akaun yang melanggar terma ini. Selepas penutupan, anda boleh meminta kami memadam data anda."],
+ ["11. Perubahan terma","Kami boleh mengubah terma ini. Versi baharu akan diterbitkan di halaman ini dengan tarikh terkini. Terus menggunakan perkhidmatan selepas perubahan bermakna anda menerima terma baharu."],
+ ["12. Hubungi kami","Untuk sebarang soalan, e-mel:"]
+ ]}
+};
+var PL={bn:"প্রাইভেসি পলিসি",en:"Privacy Policy",ms:"Dasar Privasi"};
+function getL(){var l="";try{l=localStorage.getItem("kb_lang")||""}catch(e){}
+ if(D[l])return l;
+ var n=(navigator.language||"en").toLowerCase();
+ if(n.indexOf("bn")==0)return"bn"; if(n.indexOf("ms")==0||n.indexOf("id")==0)return"ms"; return"en";}
+function setL(l){try{localStorage.setItem("kb_lang",l)}catch(e){} draw(l);}
+function draw(l){
+ var d=D[l],h='<h1>'+d.title+'</h1><div class="upd">'+d.upd+'</div><p>'+d.intro+'</p>';
+ for(var i=0;i<d.s.length;i++){h+='<h2>'+d.s[i][0]+'</h2><p>'+d.s[i][1]+'</p>';}
+ h+='<p><a href="mailto:'+EMAIL+'">'+EMAIL+'</a></p>';
+ document.getElementById("doc").innerHTML=h;
+ document.getElementById("pl").textContent=PL[l];
+ document.documentElement.lang=l;
+ ["bn","en","ms"].forEach(function(x){document.getElementById("b-"+x).className=(x==l?"on":"")});
+ document.title=d.title+" – Kothabot";
+}
+draw(getL());
+</script>
+</body>
+</html>
