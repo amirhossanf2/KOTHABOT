@@ -7,7 +7,7 @@
 //   POST disconnect  -> remove a connected page
 //
 // Env vars (Vercel): FB_APP_ID, FB_APP_SECRET, TOKEN_ENC_KEY, SUPABASE_SERVICE_ROLE_KEY
-// Optional: GRAPH_VERSION
+// Optional: GRAPH_VERSION, FB_CONFIG_ID (Facebook Login for Business configuration)
 
 const crypto = require("crypto");
 
@@ -136,13 +136,20 @@ async function actionStart(req, res) {
   const biz = await myBusiness(uid);
   if (!biz) return send(res, 400, { error: "Save your business information first." });
   const nonce = crypto.randomBytes(16).toString("hex");
-  const url = "https://www.facebook.com/" + GRAPH + "/dialog/oauth?" + new URLSearchParams({
+  const params = {
     client_id: process.env.FB_APP_ID,
     redirect_uri: REDIRECT_URI,
     state: makeState(uid, nonce),
-    scope: SCOPES,
     response_type: "code"
-  }).toString();
+  };
+  if (process.env.FB_CONFIG_ID) {
+    // Facebook Login for Business: permissions come from the saved Configuration
+    params.config_id = process.env.FB_CONFIG_ID;
+    params.override_default_response_type = "true";
+  } else {
+    params.scope = SCOPES;
+  }
+  const url = "https://www.facebook.com/" + GRAPH + "/dialog/oauth?" + new URLSearchParams(params).toString();
   res.setHeader("Set-Cookie", "kb_fb=" + nonce + "; Max-Age=600; Path=/api/fb; HttpOnly; Secure; SameSite=Lax");
   return send(res, 200, { url });
 }
@@ -173,6 +180,14 @@ async function actionCallback(req, res) {
 
     const acc = await graph("/me/accounts", { fields: "id,name,access_token", limit: "100", access_token: userToken });
     const pages = (acc.data || []).filter((p) => p && PAGE_ID_RE.test(String(p.id)) && p.access_token);
+    if (!pages.length) {
+      let granted = "unknown";
+      try {
+        const perm = await graph("/me/permissions", { access_token: userToken });
+        granted = (perm.data || []).map((x) => x.permission + ":" + x.status).join(",");
+      } catch (e) { /* only for the log */ }
+      console.error("fb callback: no pages. accounts=" + (acc.data || []).length + " permissions=" + granted);
+    }
 
     await db("pending_fb_pages?user_id=eq." + encodeURIComponent(st.uid), { method: "DELETE" });
     if (pages.length) {
