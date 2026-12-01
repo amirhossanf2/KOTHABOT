@@ -54,7 +54,14 @@ function withLangHint(text) {
   }
   return text;
 }
-
+// Safety net: if the customer did not write Bangla script, never show Bangla digits or the word টাকা
+function fixScript(reply, userText) {
+  if (/[\u0980-\u09FF]/.test(userText)) return reply;
+  const digits = "০১২৩৪৫৬৭৮৯";
+  return reply
+    .replace(/[০-৯]/g, (d) => String(digits.indexOf(d)))
+    .replace(/টাকা/g, "taka");
+}
 // Find the shop by its Facebook Page ID (cached 60 seconds)
 const profileCache = new Map();
 async function getProfile(pageId) {
