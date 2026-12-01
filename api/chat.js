@@ -43,7 +43,14 @@ function withLangHint(text) {
   }
   return text;
 }
-
+// Safety net: if the customer did not write Bangla script, never show Bangla digits or the word টাকা
+function fixScript(reply, userText) {
+  if (/[\u0980-\u09FF]/.test(userText)) return reply;
+  const digits = "০১২৩৪৫৬৭৮৯";
+  return reply
+    .replace(/[০-৯]/g, (d) => String(digits.indexOf(d)))
+    .replace(/টাকা/g, "taka");
+}
 // Simple rate limits (per server instance, best effort): per visitor and per shop
 const hits = new Map();
 function limited(key, max, ms) {
@@ -140,7 +147,8 @@ module.exports = async function handler(req, res) {
     const profile = await getProfile(bid);
     if (!profile) { res.status(404).json({ error: "Shop not found" }); return; }
     const reply = await askGemini(contents, buildPrompt(profile));
-    res.status(200).json({ reply: reply || "Sorry / Maaf / দুঃখিত: please try again in a moment." });
+    const lastUser = (contents[contents.length - 1].parts[0].text || "").replace(/^\[SYSTEM NOTE:[^\]]*\]\n/, "");
+    res.status(200).json({ reply: reply ? fixScript(reply, lastUser) : "Sorry / Maaf / দুঃখিত: please try again in a moment." });
   } catch (e) {
     console.error("chat error", e && e.message);
     res.status(500).json({ error: "Something went wrong. Try again." });
