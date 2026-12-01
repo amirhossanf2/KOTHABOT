@@ -49,6 +49,7 @@ function fixScript(reply, userText) {
   const digits = "০১২৩৪৫৬৭৮৯";
   return reply
     .replace(/[০-৯]/g, (d) => String(digits.indexOf(d)))
+     .replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) & 15))
     .replace(/টাকা/g, "taka");
 }
 // Simple rate limits (per server instance, best effort): per visitor and per shop
