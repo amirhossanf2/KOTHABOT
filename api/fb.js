@@ -16,7 +16,7 @@ const SUPABASE_PUBLIC_KEY = "sb_publishable_Z1cOeHPlK-8jF1X0V_o1hA_RXPcwnce"; //
 const GRAPH = process.env.GRAPH_VERSION || "v26.0";
 const SITE = "https://www.kothabot.com";
 const REDIRECT_URI = SITE + "/api/fb?action=callback";
-const SCOPES = "pages_show_list,pages_messaging,pages_manage_metadata,pages_read_engagement";
+const SCOPES = "pages_show_list,pages_messaging,pages_manage_metadata";
 const PAGE_ID_RE = /^[0-9]{5,20}$/;
 
 // ---------- settings check ----------
