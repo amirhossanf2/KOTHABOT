@@ -368,6 +368,8 @@ async function init(){
     $("web").value = b.website_url || ""; $("pgid").value = b.fb_page_id || "";
   }
   renderAll(); loadPayments(); loadSub();
+    if (bizId) $("wcode").value = '<script src="https://www.kothabot.com/widget.js" data-shop="' + bizId + '" async><\/script>';
+  else $("wcode").value = "Save your business information first.";
   const fbq = new URLSearchParams(location.search).get("fb");
   await loadChannels();
   if (fbq) {
