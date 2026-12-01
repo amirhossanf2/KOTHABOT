@@ -7,7 +7,7 @@
 //   PAGE_ACCESS_TOKEN       - token of our own test page (Social Service) only
 //   TOKEN_ENC_KEY, SUPABASE_SERVICE_ROLE_KEY - to read each client's saved page token
 // Optional: GEMINI_MODEL, GRAPH_VERSION, OWN_PAGE_ID
-
+const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash";
 const crypto = require("crypto");
 
 const GRAPH = process.env.GRAPH_VERSION || "v26.0";
@@ -149,8 +149,7 @@ async function askGemini(userText, systemPrompt) {
   // Try up to 3 times (free tier sometimes answers busy or empty)
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const r = await fetch(url, {
-        method: "POST",
+const r = await fetch(attempt === 3 ? url.replace(MODEL, FALLBACK_MODEL) : url, {        method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
