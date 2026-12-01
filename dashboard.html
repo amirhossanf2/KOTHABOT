@@ -465,7 +465,8 @@ $("webBtn").onclick = async () => {
   }
   $("webBtn").disabled = false;
 };
-$("out").onclick = async () => { await sb.auth.signOut(); location.href = "/auth.html"; };
+$("wcopy").onclick = async () => { try { await navigator.clipboard.writeText($("wcode").value); $("wcmsg").textContent = "✓ Copied"; } catch (e) { $("wcode").select(); $("wcmsg").textContent = "Select and copy"; } };
+  $("out").onclick = async () => { await sb.auth.signOut(); location.href = "/auth.html"; };
 init();
 </script>
 </body>
