@@ -1,7 +1,7 @@
 // Kothabot - website live-chat (Vercel function)
 // URL: https://www.kothabot.com/api/chat   (POST { b: businessId, messages: [{role:"user"|"bot", text}] })
 // Env vars: GEMINI_API_KEY. Optional: GEMINI_MODEL
-
+const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash";
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
 const SUPABASE_URL = "https://dnlpvyvnrxkgawlgjqxh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Z1cOeHPlK-8jF1X0V_o1hA_RXPcwnce"; // public key, safe here
@@ -83,8 +83,7 @@ async function askGemini(contents, systemPrompt) {
   const url = "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent";
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const r = await fetch(url, {
-        method: "POST",
+const r = await fetch(attempt === 3 ? url.replace(MODEL, FALLBACK_MODEL) : url, {        method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
