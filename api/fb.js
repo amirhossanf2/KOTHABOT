@@ -179,7 +179,25 @@ async function actionCallback(req, res) {
     } catch (e) { /* the short token is enough to read the page list */ }
 
     const acc = await graph("/me/accounts", { fields: "id,name,access_token", limit: "100", access_token: userToken });
-    const pages = (acc.data || []).filter((p) => p && PAGE_ID_RE.test(String(p.id)) && p.access_token);
+    let pages = (acc.data || []).filter((p) => p && PAGE_ID_RE.test(String(p.id)) && p.access_token);
+        if (!pages.length) {
+      // Facebook Login for Business: the pages the user ticked are listed in the token's granular scopes.
+      try {
+        const dbg = await graph("/debug_token", { input_token: userToken, access_token: process.env.FB_APP_ID + "|" + process.env.FB_APP_SECRET });
+        const ids = new Set();
+        ((dbg.data && dbg.data.granular_scopes) || []).forEach((g) => {
+          if (/^pages_/.test(g.scope)) (g.target_ids || []).forEach((id) => ids.add(String(id)));
+        });
+        for (const id of ids) {
+          if (!PAGE_ID_RE.test(id)) continue;
+          try {
+            const p = await graph("/" + id, { fields: "id,name,access_token", access_token: userToken });
+            if (p && p.access_token) pages.push(p);
+          } catch (e) { console.error("fb page lookup failed", id, e && e.message); }
+        }
+        console.error("fb callback fallback: granted page ids=" + Array.from(ids).join(",") + " usable=" + pages.length);
+      } catch (e) { console.error("fb debug_token failed", e && e.message); }
+    }
     if (!pages.length) {
       let granted = "unknown";
       try {
