@@ -162,7 +162,7 @@ async function askGemini(userText, systemPrompt) {
       if (r.ok) {
         const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
         const text = parts.map((p) => p.text || "").join("").trim();
-        if (text) return text;
+        if (text) return fixScript(text, userText);
         console.error("Gemini empty answer, attempt", attempt, JSON.stringify(data).slice(0, 400));
       } else {
         console.error("Gemini error", r.status, "attempt", attempt, JSON.stringify(data).slice(0, 400));
