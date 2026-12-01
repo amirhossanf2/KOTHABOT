@@ -191,8 +191,12 @@ async function actionCallback(req, res) {
         for (const id of ids) {
           if (!PAGE_ID_RE.test(id)) continue;
           try {
-            const p = await graph("/" + id, { fields: "id,name,access_token", access_token: userToken });
-            if (p && p.access_token) pages.push(p);
+                        const p = await graph("/" + id, { fields: "access_token", access_token: userToken });
+            if (p && p.access_token) {
+              let nm = "Facebook Page " + id;
+              try { const n = await graph("/" + id, { fields: "name", access_token: p.access_token }); if (n && n.name) nm = n.name; } catch (e) { /* keep the default name */ }
+              pages.push({ id: id, name: nm, access_token: p.access_token });
+            }
           } catch (e) { console.error("fb page lookup failed", id, e && e.message); }
         }
         console.error("fb callback fallback: granted page ids=" + Array.from(ids).join(",") + " usable=" + pages.length);
