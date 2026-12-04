@@ -28,7 +28,7 @@
     h_m2000: ["২,০০০ মেসেজ", "2,000 messages", "2,000 mesej"],
     h_m1000: ["১,০০০ মেসেজ", "1,000 messages", "1,000 mesej"],
     h_m5000: ["৫,০০০ মেসেজ", "5,000 messages", "5,000 mesej"],
-    h_m10000: ["১০,০০০ মেসেজ", "10,000 messages", "10,000 mesej"],,
+    h_m10000: ["১০,০০০ মেসেজ", "10,000 messages", "10,000 mesej"],
     h_best: ["সেরা", "Best value", "Terbaik"],
     h_buy: ["নিন", "Choose", "Pilih"],
     h_meta: [
