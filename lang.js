@@ -5,7 +5,7 @@
     err: ["সমস্যা: ", "Problem: ", "Masalah: "],
 
     // হোম পাতা
-    h_title: ["Kothabot - আপনার ব্যবসার AI সহকারী", "Kothabot - AI assistant for your business", "Kothabot - Pembantu AI untuk perniagaan anda"],
+        h_title: ["Kothabot কথাবট - ব্যবসার জন্য AI চ্যাট সহকারী (Messenger, WhatsApp, ওয়েবসাইট)", "Kothabot - AI Chat Assistant for Messenger, WhatsApp & Website", "Kothabot - Pembantu Sembang AI untuk Messenger, WhatsApp & Laman Web"],
     h_login: ["লগইন", "Log in", "Log masuk"],
     h_hero1: ["আপনার ব্যবসার হয়ে AI উত্তর দেবে, দিনরাত ২৪ ঘণ্টা", "AI replies to your customers for you, 24 hours a day", "AI membalas pelanggan anda, 24 jam sehari"],
     h_hero2: ["WhatsApp আর Facebook Messenger-এ গ্রাহকের মেসেজের উত্তর নিজে নিজেই চলে যায়।", "Customer messages on WhatsApp and Facebook Messenger are answered automatically.", "Mesej pelanggan di WhatsApp dan Facebook Messenger dibalas secara automatik."],
