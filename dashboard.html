@@ -398,7 +398,7 @@ $("f").onsubmit = async (e) => {
     msg.textContent = (error.message || "").indexOf("businesses_fb_page_id_key") >= 0 ? t("d_pg_dup") : t("err") + error.message;
     return;
   }
-  if (!bizId && data) { bizId = data.id; showPayForm(); renderChannels(); }
+  if (!bizId && data) { bizId = data.id; showPayForm(); renderChannels(); $("wcode").value = '<script src="https://www.kothabot.com/widget.js" data-shop="' + bizId + '" async><\/script>'; }
   msg.className = "msg ok"; msg.textContent = t("d_saved");
 };
 
