@@ -16,7 +16,7 @@
     h_s2t: ["ব্যবসার তথ্য দিন", "Add your business info", "Masukkan maklumat perniagaan"],
     h_s2d: ["পণ্য, দাম, ঠিকানা আর সাধারণ প্রশ্নের উত্তর লিখে রাখুন।", "Enter your products, prices, address and common questions.", "Isi produk, harga, alamat dan soalan lazim."],
     h_s3t: ["চ্যানেল যুক্ত করুন", "Connect your channels", "Sambungkan saluran"],
-    h_s3d: ["WhatsApp আর Messenger সংযুক্ত করুন।", "Connect WhatsApp and Messenger.", "Sambungkan WhatsApp dan Messenger."],
+        h_s3d: ["Messenger পেজ আর ওয়েবসাইট চ্যাট যুক্ত করুন। WhatsApp শীঘ্রই আসছে।", "Connect your Messenger page and website chat. WhatsApp is coming soon.", "Sambungkan halaman Messenger dan sembang web. WhatsApp akan datang."],
     h_s4t: ["AI উত্তর দেবে", "AI replies for you", "AI membalas untuk anda"],
     h_s4d: ["আপনার তথ্য দেখে AI গ্রাহককে নিজে উত্তর দেয়।", "AI answers customers using your information.", "AI menjawab pelanggan berdasarkan maklumat anda."],
     h_plans: ["প্যাকেজ", "Packages", "Pakej"],
