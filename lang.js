@@ -8,7 +8,7 @@
             h_title: ["Kothabot কথাবট - ব্যবসার জন্য AI চ্যাট সহকারী (Messenger ও ওয়েবসাইট)", "Kothabot - AI Chat Assistant for Messenger & Website", "Kothabot - Pembantu Sembang AI untuk Messenger & Laman Web"],
     h_login: ["লগইন", "Log in", "Log masuk"],
     h_hero1: ["আপনার ব্যবসার হয়ে AI উত্তর দেবে, দিনরাত ২৪ ঘণ্টা", "AI replies to your customers for you, 24 hours a day", "AI membalas pelanggan anda, 24 jam sehari"],
-    h_hero2: ["WhatsApp আর Facebook Messenger-এ গ্রাহকের মেসেজের উত্তর নিজে নিজেই চলে যায়।", "Customer messages on WhatsApp and Facebook Messenger are answered automatically.", "Mesej pelanggan di WhatsApp dan Facebook Messenger dibalas secara automatik."],
+        h_hero2: ["Facebook Messenger আর আপনার ওয়েবসাইটে গ্রাহকের মেসেজের উত্তর নিজে নিজেই চলে যায়। WhatsApp শীঘ্রই আসছে।", "Customer messages on Facebook Messenger and your website are answered automatically. WhatsApp is coming soon.", "Mesej pelanggan di Facebook Messenger dan laman web anda dibalas secara automatik. WhatsApp akan datang."],
     h_start: ["শুরু করুন", "Get started", "Mulakan"],
     h_how: ["কীভাবে কাজ করে", "How it works", "Cara ia berfungsi"],
     h_s1t: ["অ্যাকাউন্ট খুলুন", "Create an account", "Buat akaun"],
